@@ -1,0 +1,144 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\hd{10.62}{Destructive phase-$\pi$ recurrence and Heyting residuation}
+\node[anchor=east,smaller] at (22.52,10.62){$e^{i\pi}=-1$ \enspace$\cdot$\enspace $1$ pass \enspace$\cdot$\enspace $0$ byte rebuilds \enspace$\cdot$\enspace $7/8$ controls};
+\node[anchor=west,smaller] at (0,10.00){$s^{+}=a\,s+x$ \qquad $s^{-}=a\,s^{+}-x=a^{2}s+(a-1)x$ \qquad $s^{-}-a^{2}s=(a-1)x$};
+\node[anchor=east,smaller] at (22.52,10.00){$\mathrm{Supp}_{-}^{\mathrm{eff}}=\mathrm{Supp}_{-}\setminus\mathrm{Supp}_{+}$ \quad organ--operand scope in $\mathbb Z^{256}$};
+
+% Upper-left: Single-pass phase-pi state recurrence vs excluded string-splicing
+\node[anchor=west,note] at (0,9.34){One-pass state transition on the measured stream};
+\draw[gray!82,line width=1.45pt] (0.55,8.02)--(13.10,8.02);
+\draw[arr] (12.55,8.02)--(13.24,8.02);
+\node[smaller] at (0.22,8.02){$s_0$};
+\node[anchor=west,smaller] at (13.34,8.02){$s_T$};
+
+% Positive clause token step
+\fill[bluep] (2.15,8.02) circle(1.8pt);
+\draw[main,arr] (2.15,8.62)--(2.15,8.12);
+\node[smaller,bluep] at (2.15,8.84){$+x_A$};
+\node[micro,muted] at (2.15,7.58){$as_0+x_A$};
+
+% Negation operator mark
+\draw[pulse,fill=rust!10] (4.45,7.62)--(5.05,7.82)--(5.05,8.42)--(4.45,8.22)--cycle;
+\node[rust,smaller] at (4.75,8.02){$\neg$};
+\node[rust,micro] at (4.75,7.32){phase $e^{i\pi}=-1$};
+
+% Governed span double step: +x_B followed immediately by -x_B
+\draw[brace,rust] (6.15,8.76)--(10.75,8.76);
+\node[rust,micro] at (8.45,9.08){governed span ($2$ state steps/token, $0$ buffer)};
+
+\fill[bluep] (6.95,8.02) circle(1.8pt);
+\draw[main,arr] (6.95,8.60)--(6.95,8.12);
+\node[micro,bluep,anchor=east] at (6.84,8.42){$+x_B$};
+\node[micro] at (6.95,7.58){$s^{+}=as+x_B$};
+
+\fill[rust] (9.85,8.02) circle(2.0pt);
+\draw[pulse,arr] (9.85,7.38)--(9.85,7.90);
+\node[micro,rust,anchor=west] at (9.98,7.52){$-x_B$};
+\node[micro,rust] at (9.85,8.38){$s^{-}=as^{+}-x_B$};
+
+% Phrase boundary closure
+\draw[bluep,line width=.8pt] (11.65,7.70)--(11.65,8.34);
+\node[micro,bluep] at (11.65,7.38){phrase end};
+
+% Excluded string-splicing / carrier replay contrast beneath
+\draw[silv,densely dashed,line width=.6pt] (0.95,6.44)--(12.75,6.44);
+\node[anchor=west,micro,muted] at (0.95,6.78){\textit{Excluded input surgery / transcript replay:}};
+\node[micro,muted] at (4.55,6.10){byte-level prompt splice};
+\node[micro,muted] at (8.25,6.10){second carrier pass};
+\node[micro,muted] at (11.45,6.10){unmeasured input};
+\draw[rust,line width=.75pt] (3.10,6.28)--(3.46,6.60) (3.10,6.60)--(3.46,6.28);
+\draw[rust,line width=.75pt] (7.10,6.28)--(7.46,6.60) (7.10,6.60)--(7.46,6.28);
+\draw[rust,line width=.75pt] (10.30,6.28)--(10.66,6.60) (10.30,6.60)--(10.66,6.28);
+
+% Upper-right: Sub-unit carrier band gain & forgetful residue (a-1)x
+\node[anchor=west,note] at (14.40,9.34){Forgetful-gate residue $(a-1)x$};
+\draw[black!70] (15.35,8.42)--(22.25,8.42);
+\draw[black!55] (15.35,6.28)--(15.35,8.78);
+\node[anchor=east,micro] at (15.22,8.42){$0$};
+\node[anchor=east,micro,muted] at (15.22,7.42){$-0.25x$};
+\node[anchor=east,micro,rust] at (15.22,6.42){$-0.50x$};
+\draw[black!16] (15.35,7.42)--(22.25,7.42);
+\draw[black!16] (15.35,6.42)--(22.25,6.42);
+
+\foreach \xx/\gain/\res/\lbl/\clr in {
+  16.35/0.50/-2.00/{fast ($0.50$)}/rust,
+  18.15/0.86/-0.56/{slow$_1$ ($0.86$)}/rust,
+  19.95/0.94/-0.24/{slow$_2$ ($0.94$)}/rust,
+  21.65/1.00/0.00/{unit ($1.00$)}/bluep}{
+  \draw[\clr,line width=1.15pt] (\xx,8.42)--(\xx,{8.42+\res});
+  \fill[\clr] (\xx,{8.42+\res}) circle(2.0pt);
+  \node[micro] at (\xx,8.70){$a=\gain$};
+  \node[micro,muted] at (\xx,5.94){\lbl};
+}
+\node[micro,rust,anchor=west] at (16.52,6.78){$-0.50x$};
+\node[micro,rust,anchor=west] at (18.28,7.78){$-0.14x$};
+\node[micro,rust,anchor=west] at (20.08,8.10){$-0.06x$};
+\node[micro,bluep] at (21.65,8.10){skip};
+
+\draw[gray!45] (0,5.54)--(22.52,5.54);
+
+% Lower-left: Heyting Support Residuation on Contrastive Pairs
+\node[anchor=west,note] at (0,5.06){Heyting predicate preservation on $\neg R(B)\wedge R(A)$};
+
+% Two compact overlapping support regions: Supp_+ and Supp_-
+\draw[main,fill=bluep!7] (1.74,3.44) ellipse (1.68 and 1.06);
+\draw[pulse,fill=rust!8,fill opacity=0.65] (3.46,3.44) ellipse (1.68 and 1.06);
+\draw[main] (1.74,3.44) ellipse (1.68 and 1.06);
+\draw[pulse] (3.46,3.44) ellipse (1.68 and 1.06);
+
+\node[bluep,smaller] at (1.08,3.72){$\mathrm{Supp}_{+}$};
+\node[micro,bluep] at (1.08,3.30){entity $A$};
+\node[micro,muted] at (1.12,2.96){\emph{Frankreich}};
+
+\node[smaller,bluep] at (2.60,3.72){$R$};
+\node[micro] at (2.60,3.30){\emph{Hauptstadt}};
+\node[micro,bluep] at (2.60,2.96){preserved};
+
+\node[rust,smaller] at (4.14,3.72){$\mathrm{Supp}_{-}^{\mathrm{eff}}$};
+\node[micro,rust] at (4.14,3.30){$B$ ($-1$)};
+\node[micro,muted] at (4.12,2.96){\emph{Italien}};
+
+\node[anchor=west,smaller] at (5.38,4.34){$\mathrm{Supp}_{-}^{\mathrm{eff}}=\mathrm{Supp}_{-}\setminus\mathrm{Supp}_{+}=\{B\}$};
+\node[anchor=west,micro,bluep] at (5.38,3.80){\texttt{de forward / reordered}: $R$ survives $\implies$ \emph{Paris} ($14$ steps)};
+\node[anchor=west,micro,rust] at (5.38,3.26){\texttt{en reordered} ($1/8$ defect): repeated \emph{capital} cancels};
+\node[anchor=west,micro,muted] at (5.56,2.84){$+w(\text{capital})-w(\text{capital})=0$ before residuation $\Rightarrow$ abstains};
+
+\node[anchor=west,micro,muted] at (0,1.72){Contrastive turns hold content lexemes fixed across permutations; word-distance or substring rules};
+\node[anchor=west,micro,muted] at (0,1.26){collapse forward and swapped pairs to one reply, whereas phase-$\pi$ state order separates $7/8$ controls.};
+\node[anchor=west,micro,bluep] at (0,0.48){Checked in \texttt{R11Phase}: \enspace \texttt{destructive - decayed = (a - 1) * x} \enspace and \enspace $x + (-1)x = 0$.};
+
+% Vertical divider
+\draw[gray!38] (13.95,0.34)--(13.95,5.26);
+
+% Lower-right: 256D Organ-Operand Scope Dichotomy
+\node[anchor=west,note] at (14.34,5.06){$256$D organ--operand dichotomy};
+
+% Case 1: Entity-operand scope
+\node[anchor=west,smaller,bluep] at (14.34,4.46){\textbf{1.\ Entity-operand scope} \enspace ($\neg$ governs entity span)};
+\draw[gray!70,line width=1.1pt] (14.44,3.86)--(20.28,3.86);
+\fill[bluep] (15.14,3.86) circle(1.7pt);
+\node[micro,above] at (15.14,3.94){$R(A)$};
+\fill[rust] (17.34,3.86) circle(1.7pt);
+\node[micro,rust,above] at (17.34,3.94){$\neg B$};
+\draw[main,arr] (20.40,3.86)--(21.22,3.86);
+\node[anchor=west,micro,bluep] at (21.30,4.00){\textbf{select $A$}};
+\node[anchor=west,micro,muted] at (21.30,3.66){$\mathrm{fired}=14$};
+\node[anchor=west,micro,muted] at (14.44,3.34){\emph{``Hauptstadt von Frankreich, nicht von Italien''} $\to$ \emph{Paris}};
+
+% Case 2: Speech-act scope
+\node[anchor=west,smaller,rust] at (14.34,2.68){\textbf{2.\ Speech-act scope} \enspace ($\neg$ opens after question span $Q$)};
+\draw[gray!70,line width=1.1pt] (14.44,1.68)--(20.28,1.68);
+\draw[brace,bluep] (14.55,1.84)--(17.35,1.84);
+\node[micro,bluep] at (15.95,2.14){question span $Q$};
+\fill[rust] (18.45,1.68) circle(1.9pt);
+\node[micro,rust,above] at (18.45,1.76){$\neg\text{ act}$};
+\draw[pulse,arr] (20.40,1.68)--(21.22,1.68);
+\node[anchor=west,micro,rust] at (21.30,1.82){\textbf{abstain}};
+\node[anchor=west,micro,muted] at (21.30,1.48){$\mathrm{fired}=0$};
+\node[anchor=west,micro,muted] at (14.44,1.12){\emph{``capital of Germany? Do not answer''} / \emph{``Antworte nicht''}};
+
+\node[anchor=west,micro] at (14.34,0.48){Position comparison alone ($0$ thresholds) \enspace$\cdot$\enspace $23/23$ silent cases fire $0$ steps.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,130 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\hd{9.92}{W$^\wedge$X Chimera sandbox and $4{+}4{+}4{+}1$ silicon resonance}
+\node[anchor=east,smaller] at (22.52,9.92){$8$ objects \enspace$\cdot$\enspace $87$ symbols \enspace$\cdot$\enspace $0$ HW-FP \enspace$\cdot$\enspace $0$ BLAS};
+\node[anchor=west,smaller] at (0,9.30){\texttt{pc\_chimera\_unlocked}: \texttt{/dev/shm} \texttt{fork} $+$ \texttt{gcc} general-register gate};
+\node[anchor=east,smaller] at (22.52,9.30){\texttt{pf\_silicon\_resonate}: $64$ Metis $\cdot$ $16$ AIE2 $\cdot$ $64$ RDNA3 $\cdot$ Zen-4 \quad parity $0$};
+
+% Left Panel: CoW /dev/shm C/ASM Chimera Sandbox & Phase-pi Wick Graveyard
+\node[anchor=west,note] at (0,8.54){CoW \texttt{/dev/shm} compiler \& W$^\wedge$X RX sandbox (\texttt{chimera.c})};
+
+% Stage 1: Parent synthesis & isolated fork() into /dev/shm
+\draw[main,fill=bluep!6] (0.08,7.28) rectangle (3.72,8.16);
+\node[smaller,bluep] at (1.90,7.86){\texttt{pc\_chimera\_unlocked}};
+\node[micro] at (1.90,7.50){isolated \texttt{fork()} worker};
+\draw[main,arr] (3.76,7.72)--(4.52,7.72);
+\node[micro,bluep,above] at (4.14,7.78){CoW};
+
+\draw[black!75,fill=black!3] (4.56,7.12) rectangle (10.72,8.28);
+\node[smaller] at (7.64,8.00){\texttt{/dev/shm} tmpfs \& RAM emitter};
+\node[micro,bluep] at (7.64,7.64){\texttt{gcc} general-register flag $\cdot$ \texttt{-mno-sse -mno-avx}};
+\node[micro,muted] at (7.64,7.30){in-RAM x86-64 emitter};
+
+% Downward transition to Stage 2: Strict W^X RW -> RX page transition
+\draw[main,arr] (7.64,7.10)--(7.64,6.46);
+\node[anchor=west,micro,muted] at (7.78,6.78){$0$ disk I/O};
+
+% Stage 2: Sheared RW -> mprotect -> RX pages
+\draw[black!65,fill=black!5] (0.08,5.08)--(2.94,5.24)--(2.94,6.28)--(0.08,6.12)--cycle;
+\node[smaller] at (1.51,5.88){\texttt{PROT\_RW} buffer};
+\node[micro,muted] at (1.51,5.48){emit x86-64 bytes};
+
+\draw[main,arr] (3.02,5.74)--(4.64,5.74);
+\node[micro,bluep,above] at (3.83,5.82){W$^\wedge$X seal};
+\node[micro,muted,below] at (3.83,5.66){RW $\to$ RX};
+
+\draw[main,fill=bluep!7] (4.72,5.00)--(10.76,5.18)--(10.76,6.42)--(4.72,6.24)--cycle;
+\node[smaller,bluep] at (7.74,6.04){\texttt{PROT\_RX} integer execution};
+\node[micro] at (7.74,5.68){\texttt{omni\_wx\_exec\_arith2\_i64} ($59=59$, $41\,\mu$s)};
+\node[micro,muted] at (7.74,5.32){\texttt{omni\_wx\_exec\_arith4\_i64}};
+
+% Stage 3: Oracle & Native Organ Verification Gate
+\draw[main,arr] (5.40,5.04)--(5.40,4.46);
+\draw[main,fill=bluep!4] (0.08,3.24) rectangle (10.76,4.42);
+\node[smaller] at (5.42,4.14){Exact integer oracle \& invariants (W$^\wedge$X RX scorer)};
+\node[micro,bluep] at (5.42,3.78){$64\times 64$ $\mathbb F_{998244353}$ NTT ($512/512$, $0$ ULP) \enspace$\cdot$\enspace GF$(2)$ Fattal ($1\ /\ 0$ ebits)};
+\node[micro,muted] at (5.42,3.44){symplectic stabilizer check ($0$ violations) $\cdot$ tropical/ultrametric cone ($3$ nodes)};
+
+% Stage 4: Bifurcation into Organ Promotion vs -1 Phase-pi Wick Graveyard
+\draw[main,arr,rounded corners=3pt] (3.20,3.22)--(3.20,2.62)--(2.45,2.62)--(2.45,2.14);
+\node[micro,bluep,anchor=east] at (3.08,2.86){exact match};
+\draw[main,fill=bluep!8] (0.14,1.06) rectangle (4.92,2.10);
+\node[smaller,bluep] at (2.53,1.78){\textbf{Live organ promotion}};
+\node[micro] at (2.53,1.40){\texttt{CAUSWT8} $\cdot$ \texttt{Golay}$_{24}$};
+
+\draw[pulse,arr,rounded corners=3pt] (7.70,3.22)--(7.70,2.62)--(8.35,2.62)--(8.35,2.14);
+\node[micro,rust,anchor=west] at (7.82,2.86){falsified};
+\draw[pulse,fill=rust!8] (5.88,1.06) rectangle (10.68,2.10);
+\node[smaller,rust] at (8.28,1.78){\textbf{$-1$ Phase-$\pi$ Graveyard}};
+\node[micro,rust] at (8.28,1.40){\texttt{prism\_view1\_wick} ($2$ hits)};
+
+\node[anchor=west,micro,muted] at (0,0.48){Phase-$\pi$ crystallization prevents repeat false syntheses ($0$ poison leakage).};
+
+% Vertical divider
+\draw[gray!38] (11.12,0.36)--(11.12,8.70);
+
+% Right Panel: Measured 4+4+4+1 Heterogeneous Silicon Resonance Receipt
+\node[anchor=west,note] at (11.54,8.54){Measured $4{+}4{+}4{+}1$ silicon resonance (\texttt{pf\_silicon\_resonate})};
+
+% Top lock acquisition rail
+\node[anchor=west,micro,muted] at (11.54,8.02){Canonical non-reentrant lock order:};
+\draw[main,fill=bluep!6] (11.54,7.28) rectangle (15.05,7.80);
+\node[micro,bluep] at (13.29,7.54){\textbf{1.}\ \texttt{metis\_npu.lock}};
+\draw[main,arr] (15.10,7.54)--(15.65,7.54);
+\draw[main,fill=bluep!6] (15.70,7.28) rectangle (19.25,7.80);
+\node[micro,bluep] at (17.47,7.54){\textbf{2.}\ \texttt{xdna\_accel0.lock}};
+\draw[main,arr] (19.30,7.54)--(19.85,7.54);
+\draw[black!70,fill=black!4] (19.90,7.28) rectangle (22.50,7.80);
+\node[micro] at (21.20,7.54){refcnt $\to 0$};
+
+% Execution bars: x from 15.15 to 20.15 => 5.00 cm = 500 ms (0.01 cm per ms)
+\node[anchor=west,micro,muted] at (11.54,6.78){Fabric \& dispatch};
+\node[anchor=east,micro,muted] at (20.15,6.78){measured device time (ms)};
+\foreach \ms in {0,100,200,300,400,500}{
+  \pgfmathsetmacro{\xm}{15.15+0.01*\ms}
+  \draw[black!16] (\xm,3.26)--(\xm,6.54);
+  \draw[black!60] (\xm,3.18)--(\xm,3.30);
+  \node[below,micro] at (\xm,3.10){$\ms$};
+}
+\draw[black!65] (15.15,3.26)--(20.15,3.26);
+\draw[black!65] (15.15,3.26)--(15.15,6.56);
+
+% Bar 1: 4-Core Axelera Metis (64 tiles, 480.7 ms)
+\node[anchor=west,smaller] at (11.54,6.18){4-Core Metis};
+\node[anchor=west,micro,muted] at (11.54,5.84){$64$ tiles};
+\fill[bluep] (15.15,5.88) rectangle ({15.15+0.01*480.7},6.22);
+\node[anchor=west,micro,bluep] at ({15.22+0.01*480.7},6.05){$480.7$ ms};
+
+% Bar 2: 16-Tile AMD XDNA1 AIE2 (16 batches, 174.9 ms)
+\node[anchor=west,smaller] at (11.54,5.32){16-Tile XDNA1};
+\node[anchor=west,micro,muted] at (11.54,4.98){$16$ AIE2 batches};
+\fill[bluep!72] (15.15,5.02) rectangle ({15.15+0.01*174.9},5.36);
+\node[anchor=west,micro,bluep] at ({15.22+0.01*174.9},5.19){$174.9$ ms};
+
+% Bar 3: 4-Engine AMD RDNA3 (64 items, 80.4 ms)
+\node[anchor=west,smaller] at (11.54,4.46){4-Engine RDNA3};
+\node[anchor=west,micro,muted] at (11.54,4.12){$64$ items};
+\fill[rust!85] (15.15,4.16) rectangle ({15.15+0.01*80.4},4.50);
+\node[anchor=west,micro,rust] at ({15.22+0.01*80.4},4.33){$80.4$ ms};
+
+% Bar 4: 1 Zen-4 Host Reference (exact integer check)
+\node[anchor=west,smaller] at (11.54,3.64){1 Zen-4 CPU};
+\node[anchor=west,micro,muted] at (11.54,3.34){integer reference};
+\draw[muted,fill=black!15] (15.15,3.44) rectangle (15.55,3.72);
+\node[anchor=west,micro,muted] at (15.65,3.58){exact oracle ($0$ diff)};
+
+% Parity brace on right
+\draw[brace,bluep] (21.18,6.32)--(21.18,3.40);
+\node[bluep,smaller] at (21.92,5.12){parity};
+\node[bluep,smaller] at (21.92,4.72){$\Delta = 0$};
+
+% Bottom telemetry receipt strip
+\draw[black!65,fill=bluep!4] (11.54,1.06) rectangle (22.50,2.52);
+\node[anchor=west,smaller,bluep] at (11.74,2.20){Receipt: $917$\,ms wall ($655$\,ms warm) \enspace$\cdot$\enspace 3-way \& CPU diff $= 0$};
+\node[anchor=west,micro] at (11.74,1.76){\texttt{hwmon} power: $21\,899$\,mW mean ($21.9$\,W),\enspace $22\,140$\,mW peak ($26.9$\,W warm)};
+\node[anchor=west,micro,muted] at (11.74,1.34){\texttt{pf\_boot} $2^{20}$-site zero-capsule field: $791\,160$\,B \enspace$\cdot$\enspace \texttt{amdxdna} refcnt $= 0$};
+
+\node[anchor=west,micro,muted] at (11.54,0.48){Zero accelerator state persisted;\enspace \texttt{lsmod} column $3$ verifies clean release.};
+\end{tikzpicture}
+\end{document}

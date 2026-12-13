@@ -1,0 +1,74 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\hd{11.26}{Two interior phase edits at a shared boundary}
+\node[anchor=east,smaller] at (22.52,11.26){$128$ sites \enspace$\cdot$\enspace $112$ summed bits \enspace$\cdot$\enspace $16$ fixed terminal bits};
+\node[anchor=west,smaller] at (0,10.64){$q(w+t)=q(w)+d^{\mathsf T} w$ \qquad $At=d$ \qquad $q(t)=0$};
+\node[anchor=east,smaller] at (22.52,10.64){$T'_{7997}\,T'_{7996}=T_{7997}\,T_{7996}$ \quad including sign};
+\draw[pulse,rounded corners=5pt] (4.20,9.21)--(4.20,9.85)--(17.64,9.85)--(17.64,9.21);
+\node[rust,fill=white,inner xsep=7pt] at (11,9.85){$Z^d=Z_{511\,753}\,Z_{511\,849}$};
+\node[rust,anchor=east,smaller] at (4.02,9.82){$511\,753$};
+\node[rust,anchor=west,smaller] at (17.82,9.82){$511\,849$};
+\foreach \x/\lab in {5.9/7\,996,16.62/7\,997}{
+\draw[brace] (\x-2.38,8.73)--(\x+2.38,8.73);
+\node at (\x,9.15){band $\lab$};}
+\node[bluep] at (11.26,9.05){$P=X^{\mathtt{b7}}Z^{\mathtt{50}}$};
+\foreach \j in {0,...,7}{
+\pgfmathsetmacro{\yy}{8.48-\j*.42}
+\draw[gray!78,line width=.54pt] (2.43,\yy)--(3.52,\yy) (19.0,\yy)--(20.1,\yy);
+\draw[main] (8.28,\yy)--(14.24,\yy);
+\node[bluep,micro,fill=white] at (11.26,\yy){$\j$};
+}
+\foreach \x in {2.43,20.1}{
+\draw[black,fill=bluep!6] (\x,8.75)..controls+(-.34,-1.36)and+(-.34,1.36)..(\x,5.27)..controls+(.34,1.36)and+(.34,-1.36)..cycle;}
+\draw[gray!72,line width=1.45pt] (0.18,7.01)--(2.15,7.01) (20.36,7.01)--(22.28,7.01);
+\draw[arr] (1.55,7.01)--(2.16,7.01) (21.86,7.01)--(22.48,7.01);
+\node at (1.1,7.45){$x\in\mathbb F_2^8$};
+\node at (21.45,7.45){$y\in\mathbb F_2^8$};
+\node[note] at (1.1,6.52){fixed};
+\node[note] at (21.45,6.52){fixed};
+
+\input{bands}
+\foreach \x in {4.20,17.64}{
+\draw[pulse,arr,preaction={draw=white,line width=2.3pt}] (\x,9.45)--(\x,8.65) to[out=-90,in=90] (\x+.20,8.50) to[out=-90,in=55] (\x+.085,8.21);}
+\foreach \i/\a/\b in {0/0/1,1/0/1,2/0/1,3/0/0,4/1/1,5/0/1,6/1/0,7/0/1}{
+\pgfmathsetmacro{\y}{8.48-.42*\i}
+\node[bluep,fill=white,micro] at (9.54,\y){$\a$};
+\node[bluep,fill=white,micro] at (12.98,\y){$\b$};}
+\node[bluep,smaller] at (9.54,8.86){$z_i$};
+\node[bluep,smaller] at (12.98,8.86){$a_i$};
+\node[smaller] at (5.90,5.08){$t_L=\mathtt{50cde9ab2ae40700}$};
+\node[smaller] at (16.62,5.08){$t_R=\mathtt{00020211a1f63db7}$};
+\node[smaller,bluep] at (11.26,5.08){$\mathtt{50b7}$};
+\draw[aux,arr,rounded corners=4pt] (11.26,4.78)--(11.26,4.35)--(5.4,4.35)--(5.4,3.98);
+\draw[aux,arr,rounded corners=4pt] (11.26,4.78)--(11.26,4.35)--(17.01,4.35)--(17.01,3.98);
+\fill[bluep] (11.26,4.35)circle(1.45pt);
+\node at (5.4,3.7){\textit{Path exchange}\quad $x=0,\ y=4$};
+\node at (17.01,3.7){\textit{Local energy}\quad $(e_0+e_{182})/\sqrt2$};
+\node[anchor=west,smaller] at (0,2.77){$s=0\quad K_0=-2^{57}$};
+\node[anchor=west,smaller] at (0,1.57){$s=1\quad K_1=0$};
+\draw[main,arr] (3.4,2.77)--(6.14,1.57);
+\draw[main,arr,preaction={draw=white,line width=3pt}] (3.4,1.57)--(6.14,2.77);
+\node[anchor=west,smaller] at (6.2,2.77){$K'_0=0$};
+\node[anchor=west,smaller] at (6.2,1.57){$K'_1=-2^{57}$};
+\draw[brace] (8.5,2.98)--(8.5,1.36);
+\node[anchor=west,smaller] at (8.8,2.17){$\sum K'=-2^{57}$};
+\draw[silv,densely dashed] (17.67,1.04)--(17.67,3.18);
+\foreach \fam/\v/\lbl/\r/\yy in {Q/0.244873/.245/1.755/2.83,K/0.341309/.341/1.659/2.13,V/0.277832/.278/1.722/1.43}{
+\node at (12.53,\yy){$\mathrm{\fam}$};
+
+\draw[main] (17.67,\yy)--({13.55+4.12*\v},\yy);
+\draw[pulse] (17.67,\yy)--({21.79-4.12*\v},\yy);
+\draw[bluep,fill=white,line width=.75pt] ({13.55+4.12*\v},\yy)circle(2.1pt);
+\fill[rust] ({21.79-4.12*\v},\yy)circle(2.3pt);
+\node[anchor=east,bluep,micro,fill=white] at ({13.39+4.12*\v},\yy){$0\lbl$};
+\node[anchor=west,rust,micro,fill=white] at ({21.95-4.12*\v},\yy){$\r$};}
+\node[smaller,muted] at (17.67,1.04){$1$};
+\draw[gray,line width=1.45pt] (.05,.38)--(.88,.38);
+\node[anchor=west,smaller] at (1,.38){exterior};
+\fill[bluep](3.4,.38)circle(2.2pt);\node[anchor=west,smaller] at (3.62,.38){translated site};
+\draw[aux](7.16,.38)--(7.98,.38);\node[anchor=west,smaller] at (8.14,.38){observation};
+\draw[bluep,fill=white,line width=.75pt] (13.3,.38)circle(2.1pt);\node[anchor=west,smaller] at (13.53,.38){original};
+\fill[rust] (17.22,.38)circle(2.3pt);\node[anchor=west,smaller] at (17.46,.38){both phase edits};
+\end{tikzpicture}
+\end{document}

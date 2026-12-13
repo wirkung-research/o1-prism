@@ -1,0 +1,21 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\hd{10.81}{One entrance vector across the full phase field}
+\node[anchor=east] at (22.52,10.81){$N=15\,625\qquad i=1,\ldots,N-1$};
+\node[anchor=west] at (0,10.05){$g_i=\min\limits_{s\ne r}|\mathcal E_s(v;i)-\mathcal E_r(v;i)|$ \qquad $s,r\in\mathbb F_2^4$};
+\node[anchor=east,smaller] at (22.52,10.05){$v\in\mathbb Z^{256}$ fixed \quad $\|v\|^2=21\,928\,320$};
+\draw[brace] (1.65,9.20)--(15.93,9.20);
+\node[smaller] at (8.79,9.52){$124$ consecutive groups of $126$ cuts};
+\input{profile}
+\draw[black!75] (1.65,1.22)--(15.93,1.22);
+\foreach \x/\lab in {1.65/0,5.22/3\,906,8.79/7\,812,12.36/11\,718,15.93/15\,623}{
+\draw (\x,1.12)--(\x,1.28);
+\node[below,micro] at (\x,1.04){$\lab$};}
+\node[smaller] at (8.79,.32){cut after band $b=i-1$};
+\draw[main] (16.88,1.08)--(17.65,1.08);
+\node[anchor=west,smaller] at (17.88,1.08){group median};
+\draw[black!75] (16.88,.5)--(17.65,.5);
+\node[anchor=west,smaller] at (17.88,.50){group minimum};
+\end{tikzpicture}
+\end{document}

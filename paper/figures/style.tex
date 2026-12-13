@@ -1,0 +1,11 @@
+\documentclass[10pt,tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,calc}
+\definecolor{bluep}{HTML}{174F83}
+\definecolor{rust}{HTML}{B74413}
+\definecolor{muted}{HTML}{575D62}
+\definecolor{silv}{HTML}{B1BCC6}
+\tikzset{main/.style={line width=.7pt,color=bluep},aux/.style={line width=.45pt,color=bluep,dash pattern=on 2.8pt off 1.8pt},pulse/.style={line width=.78pt,color=rust},every node/.style={inner sep=1pt},arr/.style={-{Stealth[length=2.3mm,width=1.6mm]}},brace/.style={decorate,decoration={brace,amplitude=4pt}}, smaller/.style={font=\small},micro/.style={font=\footnotesize},note/.style={font=\small\itshape}}
+\newcommand{\hd}[2]{\node[anchor=west,font=\large] at (0,#1){\textbf{o1}\enspace PRISM\qquad #2};}
+\newcommand{\hxx}[1]{\texttt{#1}}

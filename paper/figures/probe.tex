@@ -1,0 +1,74 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\hd{11.15}{Five components resolve sixteen local frames}
+\node[anchor=east,smaller] at (22.52,11.15){band $7\,996$ \quad $\operatorname{rank}(\pi_X U^{-1}EU)=4$};
+\node[anchor=west] at (0,10.48){$x=e_0+e_{74}+e_{182}-e_{204}-e_{136}$};
+\node[anchor=east,smaller] at (22.52,10.48){$U=T_{7996}$\qquad $P_s=X^{64(s\bmod 4)}Z^{64\lfloor s/4\rfloor}$\qquad $0\leq s<16$};
+% Support geometry. Adjacent vertices on the perimeter commute.
+\draw[brace] (1.3,9.33)--(5.3,9.33);
+\node[note] at (3.3,9.79){sparse probe};
+\coordinate (origin) at (3.3,7.53);
+\foreach \p/\x/\y/\s/\j/\a/\clr in {1/1.53/8.91/+/74/Z_1/bluep,2/5.07/8.91/+/182/Z_2/bluep,3/5.07/6.15/-/204/X_1/rust,4/1.53/6.15/-/136/X_2/rust}{
+\coordinate (g\p) at (\x,\y);
+\draw[main] (origin)--(g\p);}
+\draw[aux] (g1)--(g2)--(g3)--(g4)--cycle;
+\foreach \p/\s/\j/\a/\clr/\side in {1/+/74/Z_1/bluep/east,2/+/182/Z_2/bluep/west,3/-/204/X_1/rust/west,4/-/136/X_2/rust/east}{
+\draw[\clr,fill=white,line width=.76pt] (g\p)circle(.18);
+\node[\clr] at (g\p){$\s$};
+\ifnum\p=1 \node[anchor=east] at (1.2,8.91){$e_{\j}$};\fi
+\ifnum\p=2 \node[anchor=west] at (5.4,8.91){$e_{\j}$};\fi
+\ifnum\p=3 \node[anchor=west] at (5.4,6.15){$e_{\j}$};\fi
+\ifnum\p=4 \node[anchor=east] at (1.2,6.15){$e_{\j}$};\fi
+}
+\foreach \x/\y/\g in {2.15/8.07/Z_1,4.45/8.07/Z_2,4.45/6.99/X_1,2.15/6.99/X_2}{\node[smaller,bluep,fill=white] at (\x,\y){$\g$};}
+\fill[black] (origin)circle(2.5pt);\node[above=3pt] at (origin){$e_0$};
+\node[smaller] at (3.3,5.51){$D_i=U^{-1}g_i U$};
+% Transport through the seam.
+\draw[gray,line width=1.6pt] (5.18,7.53)--(9.9,7.53);
+\draw[arr] (5.62,7.53)--(6.51,7.53);
+\draw[black,fill=black!6] (6.97,8.52)..controls +(0.45,-.67) and +(.45,.67)..(6.97,6.54)..controls+(-.45,.67)and+(-.45,-.67)..cycle;
+\node at (6.97,7.53){$U$};
+\draw[main,fill=bluep!6] (7.94,8.24)--(8.68,8.6)--(8.68,6.82)--(7.94,6.46)--cycle;
+\node[bluep] at (8.31,7.53){$P_s$};
+\draw[main,arr] (8.7,7.53)--(9.89,7.53);
+\draw[pulse,arr] (8.31,9.08)--(8.31,8.58);
+\node[rust,smaller] at (8.31,9.44){selector $s$};
+\node[smaller] at (7.70,5.89){$v_s=P_s Ux$};
+\draw[brace] (10.13,9.33)--(13.62,9.33);
+\node[note] at (11.88,9.79){Q form};
+\input{operator}
+\node[smaller] at (11.88,5.51){$M=M_4\otimes I_{64}$};
+\draw[main,arr] (13.81,7.53)--(15.05,7.53);
+\draw[aux,arr,rounded corners=5pt] (9.34,7.53)--(9.34,5.12)--(15.41,5.12)--(15.41,7.14);
+\fill[bluep] (9.34,7.53)circle(1.38pt);
+\draw[fill=white] (15.41,7.53)circle(.33);\node at (15.41,7.53){$\sum$};
+\draw[arr] (15.74,7.53)--(16.52,7.53);
+\node[anchor=west,note] at (16.88,9.45){one quadratic reading};
+\node[anchor=west] at (16.88,8.57){$\displaystyle \mathcal{E}_s=\frac{v_s^{\mathsf T} M v_s}{5}$};
+\node[anchor=west,smaller] at (16.88,7.45){$\mathrm{wt}(x)=m\ \Longrightarrow\ N\leq 2^{m-1}$};
+\node[anchor=west,smaller] at (16.88,6.72){$N=16\ \Longrightarrow\ m\geq5$};
+\node[anchor=west,smaller,bluep] at (16.88,5.94){$m=5$ attains the bound};
+% Native readout values.
+\node[anchor=west,note] at (0,4.65){response of the three forms};
+\foreach \e in {0.5,1.0,1.5,2.0}{
+\pgfmathsetmacro{\h}{.77+(\e-.5)*1.76}
+\draw[black!22,line width=.36pt] (.84,\h)--(17.02,\h);
+\node[anchor=east,micro] at (.7,\h){$\e$};}
+\draw[black!80] (.84,4.01)--(.84,.77)--(17.02,.77);
+\foreach \i/\s in {0/0,1/1,2/2,3/3,4/4,5/5,6/6,7/7,8/8,9/9,10/a,11/b,12/c,13/d,14/e,15/f}{
+\node[micro] at ({1.38+1.01*\i},.40){\texttt{\s}};}
+\input{levels}
+\node[smaller] at (8.98,0){seam selector $s$ \enspace (hexadecimal)};
+\node[note] at (19.9,4.19){minimum separation};
+\foreach \y/\name/\gap in {3.41/Q/416,2.68/K/80,1.95/V/912}{
+\node at (19.02,\y){$\mathrm{\name}$};
+\node[anchor=east,smaller] at (22.26,\y){$\gap/163\,840$};}
+\fill[bluep] (18.35,3.41)circle(1.95pt);
+\draw[fill=white,line width=.65pt] (18.35,2.68)circle(1.85pt);
+\fill[rust] (18.35,1.95)++(0,.085)--++(-.08,-.14)--++(.16,0)--cycle;
+\draw[aux] (18.05,1.10)--(18.64,1.10);
+\node[anchor=west,micro] at (18.79,1.10){commuting pairs};
+\node[anchor=west,micro] at (18.05,.48){$N$ distinct energy levels};
+\end{tikzpicture}
+\end{document}

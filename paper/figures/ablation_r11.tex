@@ -1,0 +1,122 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\hd{9.82}{Mirror decoupling and single-factor ablations}
+\node[anchor=east,smaller] at (22.52,9.82){$947$ dialogues \enspace$\cdot$\enspace $218$ paraphrases \enspace$\cdot$\enspace $214$ two-hop chains \enspace$\cdot$\enspace $23$ silent};
+\node[anchor=west,smaller] at (0,9.20){Delivered organism: $639/947$ dialogue \qquad $172/218$ independent \qquad $629/947$ open generation};
+\node[anchor=east,smaller] at (22.52,9.20){$\cos^{2}\theta \ge 3/4$ alignment gate \quad $0$ paraphrase bleed};
+
+% Panel (a): Cold Seed vs Corpus-Trained Brain Decoupling
+\node[anchor=west,note] at (0,8.46){(a) Cold seed vs.\ corpus-trained mirror decoupling};
+
+% Axis ticks for percentage bars (x from 3.15 to 7.95 => width 4.80 cm for 100%)
+\draw[black!60] (3.15,1.88)--(7.95,1.88);
+\foreach \p/\lbl in {0/0\%,50/50\%,100/100\%}{
+  \pgfmathsetmacro{\xp}{3.15+0.048*\p}
+  \draw[black!20] (\xp,1.88)--(\xp,7.92);
+  \draw[black!60] (\xp,1.80)--(\xp,1.94);
+  \node[below,micro] at (\xp,1.72){\lbl};
+}
+
+% Row 1: Open dialogue (947) -> stripped 604, cold 639, trained 639
+\node[anchor=west,smaller] at (0,7.48){open dialogue};
+\node[anchor=west,micro,muted] at (0,7.10){$947$ turns ($0$ replay)};
+\fill[bluep!28] (3.15,7.44) rectangle ({3.15+4.8*639/947},7.66);
+\fill[bluep] (3.15,7.14) rectangle ({3.15+4.8*639/947},7.36);
+\draw[rust,line width=.8pt] ({3.15+4.8*604/947},7.04)--({3.15+4.8*604/947},7.76);
+\node[rust,micro,above] at ({3.15+4.8*604/947},7.76){$604$};
+\node[anchor=west,micro] at (8.10,7.55){$639/947$ \textcolor{muted}{(cold)}};
+\node[anchor=west,micro,bluep] at (8.10,7.21){$639/947$ \textbf{($\Delta=0$)}};
+
+% Row 2: Independent paraphrases (218) -> stripped 168, cold 172, trained 172
+\node[anchor=west,smaller] at (0,6.04){indep.\ $218$};
+\node[anchor=west,micro,muted] at (0,5.66){paraphrase holdout};
+\fill[bluep!28] (3.15,6.00) rectangle ({3.15+4.8*172/218},6.22);
+\fill[bluep] (3.15,5.70) rectangle ({3.15+4.8*172/218},5.92);
+\draw[rust,line width=.8pt] ({3.15+4.8*168/218},5.60)--({3.15+4.8*168/218},6.32);
+\node[rust,micro,above] at ({3.15+4.8*168/218},6.32){$168$};
+\node[anchor=west,micro] at (8.10,6.11){$172/218$ \textcolor{muted}{(cold)}};
+\node[anchor=west,micro,bluep] at (8.10,5.77){$172/218$ \textbf{($\Delta=0$)}};
+
+% Row 3: Quote-free two-hop graph (214) -> cold 0, trained 210
+\node[anchor=west,smaller] at (0,4.54){two-hop graph};
+\node[anchor=west,micro,muted] at (0,4.16){$214$ quote-free};
+\draw[bluep!50,fill=bluep!15] (3.15,4.50) rectangle (3.21,4.72);
+\fill[rust] (3.15,4.20) rectangle ({3.15+4.8*210/214},4.42);
+\node[anchor=west,micro,muted] at (8.10,4.61){$0/214$ (cold)};
+\node[anchor=west,micro,rust] at (8.10,4.27){\textbf{$210/214$ ($+210$)}};
+\node[micro,muted,anchor=west] at (3.25,3.88){$106$ clean $+$ $104$ deletion half ($2\,048$ edges)};
+
+% Row 4: Silent abstention suite (23) -> cold 23/23, trained 23/23
+\node[anchor=west,smaller] at (0,2.94){silent controls};
+\node[anchor=west,micro,muted] at (0,2.56){$\mathrm{fired}=0$ gate};
+\fill[bluep!28] (3.15,2.90) rectangle (7.95,3.12);
+\fill[bluep] (3.15,2.60) rectangle (7.95,2.82);
+\node[anchor=west,micro] at (8.10,3.01){$23/23$ \textcolor{muted}{($0$ steps)}};
+\node[anchor=west,micro,bluep] at (8.10,2.67){$23/23$ \textbf{($15$ arms)}};
+
+% Legend for Panel (a)
+\fill[bluep!28] (0,1.02) rectangle (.36,1.18);
+\node[anchor=west,micro] at (.48,1.10){cold seed ($0$ edges, bit $-1$)};
+\fill[bluep] (4.45,1.02) rectangle (4.81,1.18);
+\fill[rust] (4.86,1.02) rectangle (5.22,1.18);
+\node[anchor=west,micro] at (5.34,1.10){corpus-trained mirror ($2\,048$ edges)};
+\node[anchor=west,micro,muted] at (0,0.48){Red ticks ($604$, $168$): replay-stripped baseline ($0$ lexical contribution).};
+
+% Vertical divider
+\draw[gray!38] (10.88,0.36)--(10.88,8.62);
+
+% Panel (b): Single-Factor Ablation Deltas
+\node[anchor=west,note] at (11.16,8.46){(b) Single-factor removal deltas ($\Delta$ exact matches $\le 0$ uniformly)};
+
+% Plot grid for Panel (b): zero at x = 20.68, -60 at x = 14.68 (0.10 cm per exact match)
+\foreach \d in {0,-15,-30,-45,-60}{
+  \pgfmathsetmacro{\xd}{20.68+0.10*\d}
+  \draw[black!18] (\xd,1.88)--(\xd,7.92);
+  \draw[black!60] (\xd,1.80)--(\xd,1.94);
+  \node[below,micro] at (\xd,1.72){$\d$};
+}
+\draw[black!78,line width=.65pt] (20.68,1.88)--(20.68,7.96);
+\draw[black!60] (14.50,1.88)--(20.68,1.88);
+
+% Highlight band on Bit 1024 row showing uniform beneficial contribution
+\fill[bluep!5] (11.10,3.62) rectangle (22.50,4.52);
+
+\foreach \yy/\lbl/\bit/\dd/\di/\dg/\tag in {
+  7.42/{no field}/{bit $8$}/-59/-50/-53/{$-59\ /\ -50$},
+  6.36/{no lens}/{bit $1$}/-50/-50/-45/{$-50\ /\ -50$},
+  5.24/{no Usage}/{bit $4$}/-14/-1/-15/{$-14\ /\ -1$},
+  4.08/{\textbf{no organ read}}/{\textbf{bit $1024$}}/-6/-6/-6/{\textbf{$-6\ /\ -6$}},
+  3.06/{no local view}/{bit $128$}/-1/-1/-1/{$-1\ /\ -1$},
+  2.22/{$8$ orthogonal arms}/{bits $2..4096$}/0/0/0/{$0\ /\ 0$}}{
+  \node[anchor=west,smaller] at (11.16,{\yy+.11}){\lbl};
+  \node[anchor=west,micro,muted] at (11.16,{\yy-.21}){\bit};
+  % Dialogue 947 bar (bluep)
+  \draw[bluep,line width=1.9pt] (20.68,{\yy+.16})--({20.68+0.10*\dd},{\yy+.16});
+  \fill[bluep] ({20.68+0.10*\dd},{\yy+.16}) circle(1.9pt);
+  % Indep. 218 stem (rust)
+  \draw[rust,line width=1.4pt] (20.68,\yy)--({20.68+0.10*\di},\yy);
+  \fill[rust] ({20.68+0.10*\di},\yy) circle(1.7pt);
+  % Open gen. 947 stem (muted)
+  \draw[muted,line width=1.0pt] (20.68,{\yy-.16})--({20.68+0.10*\dg},{\yy-.16});
+  \draw[muted,fill=white,line width=.65pt] ({20.68+0.10*\dg},{\yy-.16}) circle(1.5pt);
+  % Right summary column (dialogue / indep. 218)
+  \node[anchor=west,micro] at (20.84,\yy){\tag};
+}
+\node[anchor=west,micro,muted] at (20.80,8.02){$\Delta_{947}\ /\ \Delta_{218}$};
+
+% Callout inside plot area pointing to Bit 1024 uniform -6 across all 3 suites
+\node[anchor=west,micro,bluep] at (14.55,4.20){uniform $-6$ across all $3$ suites};
+\node[anchor=west,micro,muted] at (14.55,3.82){($639\to633$, $172\to166$, $629\to623$)};
+\draw[aux,arr] (19.22,4.08)--(19.95,4.08);
+
+% Legend for Panel (b)
+\fill[bluep] (11.24,1.10) circle(2.0pt);
+\node[anchor=west,micro] at (11.44,1.10){dialogue ($947$)};
+\fill[rust] (14.64,1.10) circle(2.0pt);
+\node[anchor=west,micro] at (14.84,1.10){independent ($218$)};
+\draw[muted,fill=white,line width=.7pt] (18.44,1.10) circle(1.8pt);
+\node[anchor=west,micro] at (18.64,1.10){open generation ($947$)};
+\node[anchor=west,micro,muted] at (11.16,0.48){Every active component contributes $\ge 0$ across all three test distributions ($0$ sign inversions).};
+\end{tikzpicture}
+\end{document}

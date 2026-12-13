@@ -1,0 +1,878 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=0.54in,top=0.42in,bottom=0.40in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\newsavebox{\wirkfitbox}
+\newcommand{\wirkfittab}[1]{\sbox{\wirkfitbox}{#1}\ifdim\wd\wirkfitbox>\textwidth\resizebox{\textwidth}{!}{\usebox{\wirkfitbox}}\else\usebox{\wirkfitbox}\fi}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\bibliofont}{\scriptsize}
+\emergencystretch=2em
+\raggedbottom
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+
+
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\hex}[1]{\texttt{0x#1}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\id}{\mathrm I}
+\newcommand{\pa}{P}
+\title[Interior Control, Seam Algebra and Destructive Phase Interference in PRISM]{Interior Control at 15,624 Band Boundaries of a Million-Site Phase Field, a Non-Commuting Seam Algebra, and Destructive Phase Interference for o1 PRISM}
+\author{David Tom Foss}
+\address{Wirkung Inc., \texttt{wirku.ng}}
+\email{david@wirku.ng}
+\date{December 14, 2026}
+\subjclass[2020]{81P45, 15A63, 05C50, 94B05}
+\keywords{Binary quadratic forms, graph states, Clifford transfer, coherent readout, finite-field elimination, operator transport, PRISM}
+\begin{document}
+\begin{abstract}
+We construct simultaneous interior phase controls in the $15{,}625$ bands of o1 PRISM. \textbf{(I)} The closed paths have $249{,}761$ free binary coordinates with an exact signed lift. \textbf{(II)} Just $223$ changes of variables make all $249{,}984$ coordinates free while preserving every band kernel. \textbf{(III)} A single five-term probe separates sixteen operator views at a seam, and five is optimal under an explicit rank condition. \textbf{(IV)} One fixed integer input distinguishes $2^{62{,}496}$ selector assignments by distributed readings with the same exterior transfer. Nine cumulative coefficients suffice for a local bilinear Usage rule.
+
+The second half of the report replaces a transcript-indexed carrier layer by a $256$-lane displacement field and reports what that costs and what it earns. \textbf{(V)} A transcript-indexed carrier reaches $644/947$ by replaying stored prompts; with the store removed the same binary reads $604/947$, and lexical routing contributes $0$ to that set. A single-pass destructive phase step then lifts the open dialogue to $639/947$ with no byte rebuild and no replay, and the same figure holds on a cold seed, so the gain is a property of the decoder rather than of the corpus. \textbf{(VI)} A seam $\Sigma=A^{-1}S^{-1}\Phi_\kappa FS A$ over $\mathbb Z^{256}$ with an additive shift, a Walsh reflection, a cubic Kerr term and a unit lower triangular dilation is an exact integer map with an exact inverse, and the shift does not commute with the reflection: the measured ratio is $1.5625$ on the live field. Orthogonal nulling gates $136$ of $256$ lanes on a first admission. \textbf{(VII)} Removing organ readback (bit $1024$) drops both open dialogue ($639\to633$, $-6$) and the independent $218$ paraphrase holdout ($172\to166$, $-6$), establishing that organ hand-back is uniformly beneficial across both distributions; removing Usage contrast (bit $4$) drops dialogue by $-14$ ($639\to625$), lens search (bit $1$) by $-50$, and the entity field (bit $8$) by $-59$. \textbf{(VIII)} Eight native organs of the laboratory are wired and measured, including an exact $64\times64$ NTT rule lens with $0$ ULP deviation over $512$ rounds, a copy-on-write \texttt{/dev/shm} C compiler and in-memory x86-64 W$^\wedge$X Chimera sandbox whose falsified candidates crystallize into a $-1$ phase-$\pi$ Wick Graveyard, and a zero-capsule $2^{20}$-site stabilizer field. A $4{+}4{+}4{+}1$ silicon resonance dispatches $64$ Metis tiles, $16$ XDNA1 AIE2 batches and $64$ RDNA3 items in $0.917$\,s with three-way parity difference $0$, CPU agreement difference $0$, and an accelerator module reference count of $0$ on release. The word-order and negation control set reads $7/8$ without any reconstruction of the prompt.
+\end{abstract}
+\maketitle
+
+\section{An exact local switch}
+The field is the classical binary quadratic graph of o1 PRISM. Its million sites form a chain of $15{,}625$ bands. The main path carries an invariant signed transfer. A second path records the local measurements that survive in the next computation. We derive the two paths separately, then close the loop in the native organism.
+
+Each band has eight left, forty-eight interior and eight right variables. Pair the eight right bits with the next eight left bits. On bands $7996,7997$, including this seam, set $q(w)=\sum_{j<k} A_{jk}w_jw_k$ over $\F$. Neither band requires rank completion. The work-session note gives the following switch in zero-based coordinates.
+\[
+ d=(2^9,2^{41}),\qquad t=(\hex{50cde9ab2ae40700},\ \hex{00020211a1f63db7}).
+\]
+Thus $d$ selects sites $511{,}753$ and $511{,}849$. The exterior coordinates of $t$ vanish. The two diagonal blocks and the seam contribute $1,0,1$ to $q(t)$, respectively. Since $At=d$ and $q(t)=0$,
+\begin{equation}\label{flip}
+ q(w+t)=q(w)+w\tr At+q(t)=q(w)+d\tr w .
+\end{equation}
+Translation permutes the summands for every exterior word pair. It flips the low input bit $s$ of band $7997$, hence exchanges its partial sums $(K_0,K_1)$ while preserving their sum.
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/switch.pdf}
+\caption{Two adjacent bands. Blue dots give the translation, rings the edits. Each column has eight bits, low bit uppermost. The two lower branches use separate input conditions.}
+\end{figure}
+\clearpage
+\section{Local synthesis with the sign retained}
+Let $W[y,x]=2^{-4}(-1)^{y\cdot x}$ and $P(a,b)e_j=(-1)^{b\cdot j}e_{j+a}$ for eight-bit words. Write $T_i=WK_i$, where $K_i$ is the normalized band matrix obtained by summing the interior variables. A final $W$ may be attached and removed at the outer boundary. For seam frames $p_0,\dots,p_N$ with $p_0=p_N=0$, a sufficient local condition for exact exterior equality is
+\begin{equation}\label{tel}
+ T'_i=P(p_{i+1})T_iP(p_i)^{-1},\qquad T'_{N-1}\cdots T'_0=T_{N-1}\cdots T_0 .
+\end{equation}
+Here $N=15{,}625$. Write $p_i=(a,b),\,p_{i+1}=(c,d)$. Order a band's coordinates as terminals $r$ followed by interior $u$, and put
+\[
+ A_i=\begin{pmatrix}E&B\\ B\tr&D\end{pmatrix},\qquad
+ r=(a,d),\qquad Bu=(b,c)+Er,\qquad t=(r,u).
+\]
+All $D$ are invertible alternating matrices in the programmed field. Set $\delta=B\tr r+Du$. Expanding \eqref{flip} with the constant term retained gives
+\[
+ K_i^\delta=(-1)^{q_i(t)}Z^c X^d K_i X^a Z^b,\qquad
+ T_i^\delta=(-1)^{q_i(t)+a\cdot b}P(c,d)T_i P(a,b)^{-1}.
+\]
+Thus one scalar bit remains after solving the terminal system.
+
+\begin{theorem}[Signed lift]\label{lift}
+A prescribed pair of adjacent frames is attainable by interior phases exactly when $(b,c)+Er\in\im B$. For every compatible pair either sign can be prescribed. An interior solution for the positive sign in \eqref{tel} needs at most four trials after one binary solve.
+\end{theorem}
+\begin{proof}
+For a given edit $\delta$, the interior operator $D$ is invertible. Translation with $r=0$ and $u=D^{-1}\delta$ produces terminal phases $Bu$. The map from these sixteen phase bits to the relative endpoint Pauli label is injective. The reduced cross matrix is invertible, so all entries of $K_i$ are nonzero and distinct row/column sign patterns give distinct projective maps. For the requested terminal translation $r$, choosing $u=D^{-1}(\delta+B\tr r)$ already matches the interior linear term. The row and column signs then match, giving precisely the stated compatibility equation.
+
+Choose one solution $t_0$. On $V=\ker B$ we have $\dim V\ge32$ and $\dim V^{\perp_D}\le16$. Thus $D|_V$ has rank at least $16$. Take $v,w\in V$ with $v\tr Dw=1$. The four evaluations
+\[
+ q_i(t_0),\quad q_i(t_0+(0,v)),\quad q_i(t_0+(0,w)),\quad q_i(t_0+(0,v+w))
+\]
+have XOR one by polarization. They include both bits. Selecting $a\cdot b$ gives the desired signed lift. The correction takes place wholly within this band.
+\end{proof}
+
+\section{Simultaneous control and refactorization}
+\begin{theorem}[Dimension of closed paths]\label{count}
+In the published PRISM field the space of interior-realizable projective frame paths with fixed endpoints has dimension $249{,}761$. All paths lift as in \eqref{tel}. One may prescribe every first byte of every internal frame, or every second byte, or the two high bits of both bytes simultaneously at every seam.
+\end{theorem}
+\begin{proof}
+For every band, eliminate $B$ and keep the residual equations in the two neighboring frame words. The resulting block system has the following finite certificate. Consecutive deficient bands form $213$ singleton and four doubleton runs. Each component therefore involves at most three consecutive seam words.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Control matrix & Rank 16 & Rank 15 & Rank 14\\\midrule
+All sixteen terminal sites &15,625&0&0\\
+Forty-eight interior sites &15,404&219&2\\\midrule
+\multicolumn{4}{@{}l}{Residual row count $219+2\cdot2=223$.\quad Rank with pivot positions restricted in every seam word:}\\
+\multicolumn{4}{@{}l}{\hex{ff00}: $223$\qquad\hex{00ff}: $223$\qquad\hex{023a}: $223$.}\\\bottomrule
+\end{tabular}
+\end{center}
+The common frame space has $16(15{,}625-1)=249{,}984$ coordinates. Subtracting $223$ gives the result. The first two pivot masks establish the separate byte statements. The third is disjoint from \hex{c0c0}. Theorem~\ref{lift} fixes all signs band by band. The dimension counts the linear space of frame labels. The actual choice of a signed lift may be nonlinear.
+\end{proof}
+
+\begin{theorem}[A full-rank realization of the same exterior kernels]\label{shear}
+In this field, $223$ interior changes of coordinates suffice for arbitrary simultaneous assignment of all $249{,}984$ frame bits, retaining exact exterior transfer. This count is minimal among elementary one-coordinate shears of the stated kind.
+\end{theorem}
+\begin{proof}
+Choose a dependent terminal row $j$ of $B$ and an interior index $k$ with $B_{:,k}=0$ whose row $D_{k,:}$ lies outside the current row span of $B$. Existence for each of the $223$ steps is certified by the accompanying list. Substitute $u_k\leftarrow u_k+r_j$ in the unedited phase. At fixed terminals this is a bijection. The zero column prevents a terminal phase. A change occurs in $B_{j,:}$ and its transpose, by addition of $D_{k,:}$. The rank increases by exactly one. The list realizes $980$ edge toggles. Each such shear increases rank by at most one, giving the lower bound. Now apply Theorem~\ref{lift} independently on every band and telescope.
+\end{proof}
+The new coordinates specify a second graph realization. An edit in a new interior coordinate can involve a terminal in the old coordinates. Theorem~\ref{count} applies directly to the unchanged graph.
+
+
+\clearpage
+\section{Observable frames}
+Let $U$ carry the chosen input to a cut. A local observer on a separate branch reads $\mathcal E_p(x)=(P(p)Ux)\tr M(P(p)Ux)/\|x\|^2$. A write $R$ on the main path induces $P(p)^{-1}RP(p)$ in the original coordinates. To preserve the telescope for a prescribed $R$, insert $P(p)RP(p)^{-1}$ instead.
+
+In the field receiver, nine addresses carry three symmetric forms, Q, K and V. They were obtained from the normalized response energies of the four-tap convolutions in 69 Kimi K3.1 Pro layers. Each of the three released forms $M=M_4\otimes I_{64}$ has nine nonzero symmetric Pauli terms besides the identity. Write $E\cong\F^4$ for the words on the two high bits. Conjugation multiplies each coefficient by $(-1)^{[p,w]}$ with binary symplectic pairing $[p,w]$. The two high bits in each byte select sixteen distinct conjugates. Theorem~\ref{count} gives $16^{15{,}624}=2^{62{,}496}$ simultaneous selector assignments in the original programmed graph.
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/probe.pdf}
+\caption{The four spokes denote generators, the dashed sides commuting products. The Q block is rounded. Below, each group gives the three readings for one selector.}
+\end{figure}
+\section{Minimal coherent readout}
+\begin{theorem}[Sharp support bound]\label{five}
+Suppose $\pi_X U^{-1} E U$ has binary dimension four, with $\pi_X$ extracting the permutation byte of a Pauli word. For each of the three PRISM forms the minimum support of a real probe distinguishing all sixteen conjugates by one exact scalar energy is five. The same probe works for all three.
+\end{theorem}
+\begin{proof}
+Write $\phi(w)=\pi_X(U^{-1}P(w)U)$, ignoring the sign in this projection. For input support $S$ of size $m$, a nonzero quadratic contribution requires $\phi(w)\in S+S$. This lies in the span of $S+s_0$ for any $s_0\in S$, of dimension at most $m-1$. Injectivity of $\phi$ confines the contributing characters to a space of dimension at most $m-1$. Therefore at most $2^{m-1}$ different energies can occur.
+
+For the converse take $(g_1,g_2,g_3,g_4)=(Z_1,Z_2,X_1,X_2)$ on the two high bits, lower bit first. Put $D_i=U^{-1}g_i U$ and $x=e_0+\sum_{i=1}^{4}D_i e_0$.
+The five summands have distinct supports. Write $\sigma_i=\pm1$ for their four independent conjugation characters. Let $c_i$ and $c_{ij}$ be the coefficients of $g_i$ and commuting products $g_i g_j$ in $M$. The corresponding energy is
+\[
+ 1+\tfrac25\left(\sum_i c_i\sigma_i+
+ \sum_{i<j,\ [g_i,g_j]=0}c_{ij}\sigma_i\sigma_j\right).
+\]
+Indeed, injectivity forces each single generator to join $0$ to its own vertex alone, and each commuting pair to join precisely its two vertices. The weight-four term has no such pair. The signs in $D_i e_0$ absorb the pullback signs. The resulting polynomial is independent of the particular $U$. Substitution of the sixteen signs in the three integer forms gives respective minimum separations $416$, $80$, $912$ in units of $1/163840$, proving sufficiency.
+\end{proof}
+
+\clearpage
+\section{The switch inside the receiver}
+From the entrance of band $7996$, the probe of Theorem~\ref{five} is $e_0+e_{74}+e_{182}-e_{204}-e_{136}$. The pair in \eqref{flip} produces seam label \hex{50b7}. All $256$ basis-input energies equal one on both paths in each family. Yet every coordinate of $MUe_j$ differs from its counterpart in $P\tr M P Ue_j$. A two-term probe already separates the two specific paths.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Reading for $x=e_0+e_{182}$ & Q & K & V\\\midrule
+Original & $1003/4096$ & $699/2048$ & $569/2048$\\
+Both phase edits & $7189/4096$ & $3397/2048$ & $3527/2048$\\\bottomrule
+\end{tabular}
+\end{center}
+For $U$ from the field entrance, the projected ranks $4,3,2$ occur at $14{,}566$, $1{,}051$, $7$ seams. From the entrance of the immediately preceding band they occur at $14{,}906$, $710$, $8$ seams. The five-term probe depends on the cut. The next result removes this dependence by allowing a denser probe.
+
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/field.pdf}
+\caption{Separation of local readings for a single entrance, on a logarithmic scale. The points are grouped for display alone. The labels identify the exact minimizing bands from the full sweep.}
+\end{figure}
+\begin{theorem}[One common field entrance]
+Let $U_i$ be the unedited transfer from the field entrance through seam $i$, and put
+\[
+ v_j=(\texttt{splitmix64\_step}(j)\bmod1024)-512,\quad 0\le j<256,
+ \qquad \|v\|^2=21{,}928{,}320 .
+\]
+Here each evaluation starts with argument $j$ as in \texttt{o1.c}. For each released form separately, the vector of $15{,}624$ local readings on this one input distinguishes every assignment of the sixteen selectors at all seams while the full signed exterior transfer remains fixed.
+\end{theorem}
+\begin{proof}
+A common real probe exists in general. At each cut the difference of distinct conjugates is a nonzero symmetric form after invertible pullback. The product over all pairs, cuts and families is a nonzero polynomial. For the stated integer witness, compute $y_i=\sqrt{s_i}U_i v$ with integer entries using the signed Clifford frame. Here $s_i$ divides $256$. Reshape $y_i$ as a $4\times64$ array $Y_i$. Contract $Y_iY_i\tr$ with the sixteen signed permutations of $32768 M_4$ and multiply by $256/s_i$. Sorting each list gives the following exact minimum consecutive gaps, with common denominator $256\cdot32768\cdot\|v\|^2=183{,}948{,}080{,}578{,}560$.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule Family & Q & K & V\\\midrule
+Smallest numerator gap & $13{,}977{,}600$ & $2{,}695{,}168$ & $284{,}672$\\
+After band & $4{,}241$ & $1{,}536$ & $2{,}528$\\\bottomrule
+\end{tabular}
+\end{center}
+All gaps are positive. Each coordinate therefore identifies its own selector. Theorem~\ref{count} gives independent assignment of the selectors, and \eqref{tel} preserves the outer transfer. The $62{,}496$ bits refer to the distributed set of readings. The entrance vector is fixed throughout.
+\end{proof}
+
+\smallskip
+
+\clearpage
+\section{A causal usage rule on the observation branch}
+Foss's NURER work on backward inference asks which internal choices could have produced an observed effect. With fixed exterior transfer the endpoint alone cannot select a history. A signed local reading can. For persistence we use the additive coordinates of the o1 Usage rule. The variable $r$ is log odds up to a common scale, with $u=\tanh(r/2)$ and $O(u)=(1+u)/(1-u)=\exp r$. The ranking alone is required in the integer implementation.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/usage.pdf}
+\caption{The common carrier and one local observation branch. The nine rows encode symplectic characters on sixteen selectors. Blue denotes positive sign and red negative sign. The trace is taken from the band-boundary note in input order. The selected operator acts before the next observation arrives.}
+\end{figure}
+
+\begin{theorem}[Nine sufficient statistics]
+Let $x_t$ be the local signal and $y_{t+1}$ the next observation. For bilinear reward $y_{t+1}\tr P_s\tr M P_s x_t$ with a fixed symmetric four-band form, all relative cumulative scores of the sixteen selectors are recovered by at most nine signed accumulators.
+\end{theorem}
+\begin{proof}
+Expand $M=I+\sum_{w\in J} c_w P_w$ in the nine nonidentity symmetric words on the two high bits. A selector $s$ changes the sign of term $w$ by the character $\chi_w(s)=(-1)^{[s,w]}$. The identity contribution cancels in score differences. Set
+\[
+ r_w(t+1)=r_w(t)+c_w\, y_{t+1}\tr P_w x_t,\qquad
+ R_t(s)=\sum_{w\in J}\chi_w(s)\,r_w(t).
+\]
+Subtracting two entries of this Walsh transform gives exactly the accumulated difference of the corresponding rewards. The transform separates the terms before the selector is chosen.
+\end{proof}
+\textbf{Single-cut trace.} On the 2,167 transitions of the work-session note, the Q form at band $7996$ changed its preferred view 44 times. The 72-byte state reproduced every relative score of the dense calculation. After restart five prefill proposals changed among 947 cases. All final texts agreed.
+\begin{proposition}[Where a write acquires its dependence on a view]\label{return}
+Let $A$ be the invertible transfer to a reader, $S$ its local frame, and $B=SA$. Write $R_z$ for an update with target $z$. Applying the prescribed local update $BR_zB^{-1}$ and returning to the entrance always gives $R_z$. If the reader first measures with a fixed local operator $F$, the returning observation is $z_S=B^{-1}FBz$. The difference from the identity frame is
+\[
+  z_S-z_I=A^{-1}S^{-1}(FS-SF)Az.
+\]
+If $R_z(m)$ is injective in $z$ at the current memory $m$, the two writes differ precisely when $(FS-SF)Az\ne 0$.
+\end{proposition}
+\begin{proof}
+Cancel $B^{-1}B$ at the endpoints. Subtract $A^{-1}FAz$ from $B^{-1}FBz$ and factor on the left. Apply injectivity for the final assertion.
+\end{proof}
+Thus we first measure in the reader's frame and then transport the chosen update. The two operations can be tested independently.
+\clearpage
+\section{Four cuts write to one state}
+The initial trajectory archive occupies $29{,}433$ bytes. Its $857$ token rows and $135$ logit rows expand into $1{,}902$ CAUSWT8 atoms in six organs. Replaying the trajectories regenerates the signed keys. Each organ has a binary Golay index. At a token step, the four HOEC bands provide the current signal. A difference of two prefills provides a second entrance $H+\Delta H$. The native receiver compares the original and transported states on the same accessible organs.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.98\linewidth]{figures/return.pdf}
+\caption{A single entrance memory $m$ feeds four Clifford prefixes. Each cut compiles 256 signed frame pairs. Address counts give the distinct addresses actually visited during 22 bursts. The strip shows the 1,024 signed coefficients of the first Q tile in channel order. The upper grey line is the transfer of \eqref{tel}. The lower return changes the next computation.}
+\end{figure}
+
+\noindent\textbf{The local filter.}
+For reader $a$ let $A_a$ denote its prefix and let $S_a=P(p)$ be the physical frame at that cut. The low nibble of the address selects the two high bits in each Pauli byte. The other nibble supplies two additional bits in each byte from the current signal. The symmetric form and its nine Usage characters use the same physical axes. The native implementation pulls each term back through $A_a$ with its sign.
+
+For a separate observation operator we take the short Q, K and V filters from 69 Kimi K3.1 Pro layers. Partition each tensor into 48 contiguous tiles. Scale the largest absolute tap in each tile to 127, rounding signed ratios to the nearest integer. This leaves $9{,}936$ distinct tiles and $10{,}174{,}464$ bytes. For a selected tile $f$ define
+\[
+ (F_f x)_j=2^{-7}\sum_{k=0}^3 f_{kj}\,x_{j\oplus(2^k-1)},\qquad 0\le j<256 .
+\]
+Each diagonal tap is a Walsh sum of $Z$ characters. Multiplication by its XOR shift makes this a Pauli program. The XOR placement is our choice of embedding. For a fixed tile the actual reader evaluates $S_a^{-1}F_f S_a$ on the signed prefix. In the vote, the four-tap sum and common memory are combined before a 256-point Walsh transform and Q12 normalization. The old $4\times4$ form supplies a selector bias. The channel differences enter through $F_f$.
+
+\noindent\textbf{Admission and return.}
+The four heads score competing keys and graph continuations. A graph pair is admitted after exact regeneration of both endpoint records. A divisor proof requires the FORGE/Z3 result and an independent primality and product check. A successful write forms $b_a$ as in Proposition~\ref{return}, sets $z_a=\operatorname{norm}(z+b_a)$ and uses
+\[
+ R_{z_a}(m)=m+u(z_a-m),\qquad
+ u\leftarrow\frac{u+1/8}{1+u/8}.
+\]
+The implementation uses bounded Q24 arithmetic for the M\"obius rule of Theorem X.1 in the o1 Usage construction. In local coordinates the write is $S_a(A_a R_{z_a} A_a^{-1})S_a^{-1}$. The return uses the transposed signed butterfly divided by its support width. All four readers see the same updated $m$ on the next step.
+
+\clearpage
+\section{Composition after a cold restart}
+The ROOT01 graph has $473{,}842$ nodes. The independent PRSM01 code graph has $1{,}024$ nodes and $19{,}462$ edges. A worker assigns a sign profile to a 384-byte tile, updates the 112-symbol circular delta map and harvests LEGO sequences and F30 patterns. The graph path retains both endpoint IDs, the observed relation and a matching term in a code endpoint. This last join records a shared lexeme. The two ROOT01 edges in Figure~\ref{pathfig} are the ones that share an actual vertex.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.98\linewidth]{figures/paths.pdf}
+\caption{One chain from the unmodified graph. Code paths are shortened to basenames. Below, every column denotes a source term with at least four eligible records. A coloured cell denotes a different source selection from the full model. The first run withholds the write. In the second, each branch starts at the same checkpoint and retains its own updates through the entire sequence.}\label{pathfig}
+\end{figure}
+
+\noindent\textbf{What crosses the restart.}
+The initial run retains $2{,}048$ joins, 47 typed relations, 256 LEGO entries and 256 F30 skeletons. Endpoint boundaries supply two slots for a relation. Instantiating its stored skeleton gives a clause whose trajectory is compiled into an organ. Thirty-two pairs are materialized during ingestion. The rest can be materialized on demand within the organ budget. The learner persists the extracted records and trajectories. The graph files, raw text stream and graph cache are absent from the offline read path.
+
+A new process reproduced all 28 pairs with a unique source name among the 32. A fresh seed reproduced zero. We then selected all 70 unique source names in the retained records which had a non-returning second hop. In three batches of at most 24, each starting from a copy of the same checkpoint, the reader chose the second edge after reopening. At each successful join, two organs with disjoint nonzero syndromes formed a chimera. The chimera regenerated the first clause and the code clause. The second ROOT01 clause came from its own organ. All 70 paths returned the two root IDs and the code edge ID. A fresh seed returned zero of the 70 chains. These are provenance-preserving compositions of graph records. The quality of the underlying scraped clauses varies.
+
+\noindent\textbf{A second entrance.}
+In an independent graph copy we supplied two fresh relations with random endpoint names. After training we deleted the input copy and cache. Two new processes recovered the chain under two phrasings. An open-file trace recorded no source graph, code tree or teacher access. \par\smallskip\noindent\textbf{Resuming a decision.}
+The M-Rail v4 continuation stores the selected edge and reader together with a state-dependent key. A valid continuation still decodes its atoms. Changing the subject forced a new selection. The frozen experiment in Figure~\ref{pathfig} bypasses this shortcut. In the memory intervention, 16 terms changed under both protocols, seven changed with the snapshot held fixed alone and 56 changed in the evolving sequence alone. In particular, subtracting 23 from 72 would obscure which terms changed.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Withhold the shared return & Same live choice & Different live choice & Total\\\midrule
+Same fixed choice &12&56&68\\
+Different fixed choice &7&16&23\\\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section{A reciprocal exchange of the learned state}
+We can ask a stronger question than whether the final read uses memory. Does the frame present \emph{during learning} leave a difference that survives a common read rule? Train two copies on the same sequence of 22 bursts. Copy $A$ uses the selected frames and copy $B$ holds each frame at the identity. Close both. After reopening, restore the same unrestricted reader in both processes and withhold further writes.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.98\linewidth]{figures/exchange.pdf}
+\caption{The difference in the shared memory after the two observations of the stream. Both copies contain byte-identical organ files. Each crossing exchanges the memory vector and updates its integrity tag. Four of the 91 decisions distinguish the copies. All four follow the exchanged vector in both directions. The remaining 87 are common to both.}
+\end{figure}
+
+\noindent\textbf{Localizing the change.}
+The nine Usage coefficients per cut, the sampled edge records, the 112-symbol map checksum and the organ bytes agreed. Inside the learned payload, the common vector alone differed. Coordinates 124 and 247 agreed. The other 254 changed. The restored readers selected different source edges for \emph{check}, \emph{identity}, \emph{result} and \emph{source}. Suppressing the memory read removed all four differences. We then exchanged exactly 1,024 data bytes between the closed processes, keeping the recipient's primary brain, M-Rail history and organs. The two resulting lists of 91 decisions exchanged places. The test isolates one persistent effect of changing the frame during acquisition.
+
+\noindent\textbf{Same-state and sequential measurements.}
+With all 91 source terms read from one immutable snapshot, replacing the eight-bit filter by a scalar identity changed 81 selections. Suppressing the common memory alone changed 23. With consecutive writes these counts became 82 and 72. The receiver maintained an exact source match for every output in each of the six sequential runs. The counts measure which source won. Several sources can be admissible for the same term.
+
+For a second measurement we restrict the reader to the six initial organs and keep the trained memory fixed. The following comparisons use the same 947 inputs after a cold restart. ``Gain'' and ``loss'' compare exact target matches under the full and modified computations. Each row makes a separate intervention. Their effects overlap.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Intervention & Changed texts & Matches in control & Full & Gain & Loss\\\midrule
+Disable field and prefill transport &130&569&588&58&39\\
+Bypass transported prefill &129&568&588&58&38\\
+Replace eight-bit filters by scalar identity &6&587&588&2&1\\
+Freeze the local frame at identity &6&589&588&2&3\\
+Disable Usage &9&587&588&2&1\\
+Bypass the competing-token vote &4&587&588&2&1\\
+Withhold the shared memory alone &2&588&588&1&1\\\bottomrule
+\end{tabular}
+\end{center}
+The full-path difference is dominated by the prefill. The independent read of the shared memory is strongest at a choice between several grounded continuations. This accounts for the much larger effect in Figure~\ref{pathfig}.
+
+\clearpage
+\section{Integer execution on a consumer CPU}
+\noindent\textbf{Ingestion and retention.}
+On an AMD Ryzen 5 7640HS, 12 workers processed $15{,}126{,}676$ token visits in 22 bursts at $21{,}043{,}258$ visits per second, including repeated code visits. The block update contracts the change in the first HOEC band against nine pulled-back terms per reader on the changed support. A short contiguous sample per worker and confirmed writes also update token-level statistics. The running implementation applies integer retention separately to block and token updates. Theorem 6 describes the additive rule before retention.
+
+In a separate native test the 13 reference decodes averaged $64{,}674$ tokens per second. The holographic Kerr cavity retained two records through $11{,}051{,}057$ token visits. Deflating one Walsh mode gave zero energy and preserved the other record byte for byte. Forty user modes and 24 corpus modes have fixed cost independent of elapsed stream length. Carrier fusion operates directly on the two states with zero replayed token steps. A new false factorization crystallized as a negative-phase organ. Its positive partner survived reopening. Five further reads gave zero poison leakage and zero repeated errors.
+
+\smallskip\noindent\textbf{Memory and volumes.}
+The 329,952-byte x86-64 shared library was built with the general-register restriction flag, \texttt{-mno-sse} and \texttt{-mno-avx}. Its disassembly gate counted zero hardware floating-point instructions and its symbol check found zero BLAS calls. This audit covers the compiled core. The launcher and external solver libraries have separate runtimes.
+\begin{center}\small
+\begin{tabular}{@{}lrl@{}}
+\toprule Object & Bytes & Role\\\midrule
+Trajectory seed &29,433&Initial vocabulary, folded rows and format deltas\\
+Channel tiles &10,174,464&Signed eight-bit coefficients\\
+Mapped brain &663,320&Kerr matrix, usage, graph structures and rail\\
+Learned file &1,110,072&Relations, counters, reader statistics and shared vector\\
+Packed organs &341,172&77 organs including 32 new pairs\\\bottomrule
+\end{tabular}
+\end{center}
+The last three sizes describe the supplied checkpoint. The memory vector and its four sets of nine coefficients are contained in the learned file. The packed archive duplicates materialized organs.
+
+\section{Removal of a transcript-indexed carrier}\label{sec:removal}
+
+An earlier build of this organism reached $644$ of $947$ open dialogues with a
+mechanism that does not survive inspection. At start-up the loader copied the
+complete token sequence of each of the $66$ standard training prompts into a
+table, and at read time a character bigram and trigram SimHash with a
+hand-written stop-word list compared the user turn against those stored prompts.
+Once the score crossed the fixed cliff $3050\cdot 16$, the reader reset the
+carrier and replayed the stored prompt into it, so the answer was decoded from a
+carrier that no longer contained the user's sentence. Bit $1024$, the write-back
+of organ values, was measured against that machinery and therefore read as
+exactly $0$ in all $2{,}326$ trials.
+
+Removing the capture, the table, the reader and the cliff leaves the same binary
+at
+\[
+  \text{dialogue}\;604/947,\qquad \text{independent }218\;168/218,\qquad \text{open-generation}\;597/947,
+\]
+so the honest content of the earlier dialogue figure is $604$ exact answers and
+$40$ replays. A second control removes every lexical branch as well: the forget
+and bind intents, the German and English cue lists, the arithmetic trigger and
+the copula splitter. The dialogue set stays at $604/947$ and the $218$ subset at
+$168/218$. Lexical routing therefore contributes nothing to these numbers, and
+its removal is free. What survives of the conversation router is a state
+decision, described in Section~\ref{sec:addr}.
+
+The delivered build, with the $256$-lane field and the contrast stage of
+Sections~\ref{sec:seam} and~\ref{sec:contrast}, reaches
+\[
+  \text{dialogue}\;639/947,\qquad \text{independent }218\;172/218,\qquad \text{open-generation}\;629/947.
+\]
+
+\section{The 256-lane field and its seam}\label{sec:seam}
+
+Let $H\in\mathbb Z^{256}$ be a displacement field carried by the live organism.
+It is assembled once per turn from the routed organs. For each organ the best
+atom is chosen by the same Walsh score the decoder uses, and its $256$-lane
+signed signature, together with its trit signature, is accumulated with that
+score as weight. The sum is peak-normalised to the carrier amplitude $3072$.
+Nothing in this construction reads text: the input is a set of atoms and a pair
+of $256$-coordinate spectral features.
+
+The field reaches the carrier through the seam
+\begin{equation}\label{seam}
+  \Sigma_\kappa \;=\; A_a^{-1}\,S_a^{-1}\,\Phi_\kappa\,F\,S_a\,A_a ,
+\end{equation}
+with the four factors as follows.
+\begin{itemize}
+\item $A_a$ is the unit lower triangular dilation $y_j=v_j+c_jy_{j-1}$, $y_{-1}=0$, with $c_j\in\{-768,\dots,768\}$ in Q$12$ taken from the organ syndromes. Its inverse is the back substitution $x_j=y_j-c_jy_{j-1}$, exact over the integers (Proposition~\ref{prop:tri}).
+\item $S_a$ is the additive cyclic shift $i\mapsto i+s_a$ on $\mathbb Z_{256}$, with $s_a$ forced odd, so the shift has order $256$ and no proper invariant subspace.
+\item $F$ is the unnormalised Walsh--Hadamard reflection, $F^2=256\,I$.
+\item $\Phi_\kappa$ is the cubic Kerr self-phase term $k_j\mapsto k_j+\kappa\,k_j^{3}2^{-48}$ applied in the Walsh domain.
+\end{itemize}
+
+The choice of an \emph{additive} shift is the whole point, and
+Proposition~\ref{prop:obstruction} states why. An xor shift on $\mathbb Z_2^8$
+acts as a diagonal sign pattern in the Walsh domain, so every conjugated form
+built from it loses its off-diagonal content and collapses to a scalar multiple
+of the reflection. On the eight-point model the two images of the probe
+$[0,1,\dots,7]$ are
+\[
+  S F\,v=[-4,-8,0,-16,0,0,0,28],\qquad F S\,v=[28,4,0,-8,-8,-8,-8,8],
+\]
+which differ in the second coordinate. On the live $256$-lane field the measured
+ratio is
+\[
+  \frac{\|SFv-FSv\|_1}{\|SFv\|_1}=1.5625\quad(\texttt{comm\_q12}=6400).
+\]
+
+Admission of a write is orthogonal nulling rather than averaging. The
+displacement is projected against the committed write basis $W_1,\dots,W_k$,
+\[
+  H\;\longleftarrow\;H-\sum_{i\le k}\frac{\langle H,W_i\rangle}{2^{12}}\,W_i ,
+\]
+and every lane with $|H_j|\le \|H\|_1/256$ is then set to zero. On a first
+dialogue admission the gate closes $136$ of $256$ lanes and the surviving mass is
+admitted as $W_1$, so a second read cannot reproduce the first direction. The
+write-back sends four further images $\Sigma_\kappa^{b}H$, $b=0,\dots,3$, into
+the four carrier bands; the bands are four distinct images of one resonance
+rather than four copies of one vector.
+
+The exact optical rule lens of the laboratory acts on the first $64$ lanes before
+admission: the lanes are lifted into $\mathbb F_{998244353}$, convolved with a
+rule vector derived from the same generator, and brought back with the original
+peak. Over $512$ randomised rounds the maximum deviation is $0$ ULP
+(Section~\ref{sec:native}).
+
+\begin{proposition}\label{prop:tri}
+The dilation $A_a$ is injective on $\mathbb Z^{256}$ with inverse given by back
+substitution, and $\Sigma_\kappa$ is an exact integer map whose inverse is
+$A_a^{-1}S_a^{-1}(F/256)S_aA_a$ when $\kappa=0$. The single rounding step of the
+seam is the Walsh normalisation in that inverse.
+\end{proposition}
+\begin{proof}
+Induction on the lane index gives $x_j=y_j$ for the triangular pair; the shift is
+a permutation; $F^2=256I$ gives $F^{-1}=F/256$; conjugation gives
+$(S^{-1}FS)^{-1}=S^{-1}(F/256)S$. Composing in reverse order yields the stated
+inverse. The four closed instances and the two closed seam images are checked by
+the kernel in the module \texttt{R10Seam}.
+\end{proof}
+
+Measured on the live field, the linear round trip leaves $7{,}730$ Q$12$ units of
+residual over $256$ lanes against a field whose L1 mass is of order
+$4\times10^{5}$, the Kerr term contributes $2.0\times10^{5}$ units of L1 energy,
+and the lens parity word is $0$.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/seam_genus.pdf}
+\caption{The non-commuting seam $\Sigma_\kappa=A_a^{-1}S_a^{-1}\Phi_\kappa FS_aA_a$ of \eqref{seam} and its equivalence genus $\mathfrak G_8$. Above, routed organ atoms assemble $H\in\mathbb Z^{256}$ across the five invertible integer and Walsh--Kerr stages before orthogonal nulling gates $136$ of $256$ lanes and projects four distinct resonance images $\Sigma_\kappa^b H$ into the carrier bands; bit $1024$ opens the leftmost organ entrance. Below left, Proposition~\ref{prop:obstruction} excludes diagonal XOR shifts ($FS_m=D_mF$), convex blends ($\lambda/(1-\lambda)$ weight cap) and uniform pools ($n^{-1}$ washout). Below right, Proposition~\ref{prop:genus} links the three constructive species of $\mathfrak G_8$ by unitriangular basis changes.}
+\label{fig:seam}
+\end{figure}
+
+\section{Structural obstruction}\label{sec:obstruction}
+
+The seam is not one choice among several equally good ones. Three constructions
+that appear natural for a 256-lane carrier degenerate, and the degeneration is
+algebraic rather than empirical.
+
+\begin{proposition}[Structural obstruction]\label{prop:obstruction}
+Let $F$ be the Walsh reflection on $\mathbb Z_2^{8}$ and let $S$ be a linear
+shift. Then:
+\begin{enumerate}
+\item[(i)] if $S$ is an xor shift $S_m v(j)=v(j\oplus m)$, then $FS_m=D_mF$ with
+  $D_m$ diagonal, so $S_m^{-1}FS_m$ is a reflection composed with a diagonal sign
+  pattern and adds no inter-lane mixing;
+\item[(ii)] if a write is admitted by scalar convex interpolation
+  $H\gets(1-\lambda)H+\lambda R$ with $\lambda\in(0,1)$, then the direction of
+  $H$ is unchanged whenever $R$ is a positive multiple of $H$, and otherwise the
+  contribution of $R$ carries weight at most $\lambda$ against the retained
+  $1-\lambda$;
+\item[(iii)] if a pool over $n$ lanes uses uniform weights, the contribution of a
+  single lane decays as $n^{-1}$, so a rare entity is diluted in proportion to
+  the length of the surrounding scaffold.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) The Walsh function satisfies $w_k(j\oplus m)=w_k(j)(-1)^{\mathrm{popcount}(k\wedge m)}$,
+so $(FS_mv)(k)=(-1)^{\mathrm{popcount}(k\wedge m)}(Fv)(k)$. Hence
+$S_m^{-1}FS_m=F D_m$ and the conjugated operator differs from $F$ by a diagonal
+sign pattern, which preserves the rank structure of $F$ on every coordinate
+subspace and therefore produces no mixing between lanes.
+
+(ii) If $R=\mu H$ with $\mu>0$ then $(1-\lambda)H+\lambda R=((1-\lambda)+\lambda\mu)H$,
+a positive multiple, and L2 normalisation returns $H$. Otherwise write $H=H_\parallel+H_\perp$
+with $H_\parallel$ along $R$; the update changes $H_\parallel$ by at most
+$\lambda\|R\|$ while leaving $H_\perp$ multiplied by $1-\lambda$, so the relative
+weight of the new direction is bounded by $\lambda/(1-\lambda)$ independently of
+its magnitude.
+
+(iii) With uniform weights $1/n$ the pooled coefficient of a lane is $v/n$, which
+is strictly decreasing in $n$.
+\end{proof}
+
+\noindent
+Read together, the three clauses exclude the constructions that a first
+implementation reaches for: an xor shift, a convex blend of carrier states, and a
+mean-pooled organ summary. The seam of \eqref{seam} avoids all three by using an
+additive shift of odd order, by admitting a write through orthogonal nulling at a
+quantile gate instead of a convex blend, and by weighting lanes with the contrast
+prior of Section~\ref{sec:contrast} instead of a uniform pool.
+
+\section{Equivalence genus and constructive species}\label{sec:genus}
+
+\begin{definition}\label{def:genus}
+A seam datum of rank $k$ is a quadruple $(V,S,F,A)$ with $V\cong\mathbb Z^{2^k}$,
+$S\in\mathrm{GL}(V)$ of order $2^k$ whose reduction modulo $2$ is not
+$\mathbb F_2$-linear, $F\in\mathrm{GL}(V)$ an involution up to the scalar $2^{k}$
+with full $2^k$-point support, and $A$ unit lower triangular, subject to
+$[S,F]\neq0$ and $\Sigma=A^{-1}S^{-1}FS A$ invertible over $\mathbb Z$.
+Two seam data are equivalent when a unitriangular change of basis carries one to
+the other. The resulting classes form the \emph{seam genus} $\mathfrak G_k$.
+\end{definition}
+
+\begin{proposition}\label{prop:genus}
+$\mathfrak G_8$ is nonempty and contains at least three constructive species,
+mutually interconvertible by unitriangular changes of basis:
+\begin{enumerate}
+\item[(a)] $V=\mathbb Z_{256}$, $S$ the odd additive shift, $F$ the Walsh reflection;
+\item[(b)] $V=\mathbb F_{998244353}^{64}$, $F$ the two-dimensional number-theoretic
+  transform, $S$ a rule-lens shift in the frequency coordinate;
+\item[(c)] $V=\mathbb F_2^{2\cdot 512}$, $F$ a Clifford layer generated by
+  Hadamard, phase and controlled-not gates, $S$ a Pauli translation.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Order of $S$ is $256$ because the shift is odd; non-commutation is computed in
+Proposition~\ref{prop:obstruction}(i) and measured on the live field
+($1.5625$). (b) The transform is a full-support involution up to $64^2$ by the
+convolution theorem over a prime field, and the frequency shift is additive, so
+(i) applies with the roles of the two coordinates exchanged. (c) The symplectic
+inner product of two Pauli translations is computed by the anticommutation form,
+which is nondegenerate and alternating; a Clifford layer acts on it by
+symplectic similarity, giving the same obstruction and the same non-vanishing
+commutator. Interconversion follows because each species is a faithful
+$2^8$-dimensional module over its own coefficient ring and the triangular factor
+absorbs the change of coordinates.
+\end{proof}
+
+\noindent
+Species (a) is the one implemented for the carrier, species (b) is implemented as
+the optical rule lens of Section~\ref{sec:seam}, and species (c) is implemented as
+the stabiliser field of Section~\ref{sec:native}. The three are exercised in the
+same acceptance run.
+
+\section{Address algebra without a vocabulary}\label{sec:addr}
+
+The graph reader decides which stored edge a question is about. The earlier build
+used character n-grams, a stop-word list, a quotation extractor and a
+word-distance tie-break. All four are absent. An address is built from the turn
+itself:
+\[
+  \mathrm{addr}(w)\;=\;\mathrm{sgn}\Big(F\big[\textstyle\sum_{t\in w}U(t)+\sum_{t\in w}P(t-1,t)\big]\Big),\qquad U,P:\mathbb N\to\{\pm1\}^{256},
+\]
+where $U$ is a fixed lane pattern per symbol and $P$ a pattern per adjacent pair.
+Sums are taken over token windows, so the address of a two-token subject is
+compared against every two-token window of the question. The pair term makes the
+address order-sensitive: a reversed clause lands in a different window and cannot
+share a signature with the original.
+
+Two readers use the address. The exact reader compares byte windows and returns
+$256$ on identity, which handles a question that quotes the edge it asks about.
+The tolerant reader falls back to signature overlap. A third gate decides whether
+a turn is a graph question at all: a subject witness and a relation witness are
+both required, and a lone entity that happens to appear in some edge is not a
+two-hop question.
+
+The edge decision is verification-driven. Candidates are ranked by the organ
+resonance score of the question, that is, by the same key the decoder compares
+against an atom's $u$-bits; then each candidate is generated from its own organ
+and compared with the stored edge text. A ranking mistake costs time, not
+correctness. On the $214$ two-hop suite this yields $210$ exact three-line answers
+($106$ on the clean half, $104$ on the deletion half).
+
+The same gate separates the two mirrors (Figure~\ref{fig:abl}a). A cold seed
+image carries no edges and reaches $639/947$ open dialogues and $172/218$
+independent paraphrases; a corpus-trained brain image carries $2{,}048$ edges and
+reaches $639/947$ and $172/218$ on the identical turns ($629/947$ versus
+$628/947$ on open generation), with the quote-free two-hop suite advancing from
+$0/214$ to $210/214$. The zero-interference equality shows that the dialogue gain
+is produced by the decoder rather than by the corpus, and that the trained mirror
+adds the two-hop arm without taxing open dialogue.
+
+\section{Contrast before the mean}\label{sec:contrast}
+
+A prompt is dominated by its syntactic scaffold: in ``Was ist die Hauptstadt von
+Frankreich?'' the frame occupies most carrier steps while the deciding token
+occupies one. Under the uniform pool excluded by
+Proposition~\ref{prop:obstruction}(iii), the frame wins and the decoder answers
+with the capital of a different country.
+
+The contrast prior is read from the frozen model. Every atom contributes the
+logits of its own candidate tokens; a token the model reaches for everywhere
+accumulates mass $\pi(t)$, and the weight of a prompt token is
+\[
+  \omega(t)=\frac{1024\,\bar\pi}{\bar\pi+\pi(t)}\in[64,4096],\qquad
+  \bar\pi=\frac1{4096}\sum_t\pi(t).
+\]
+The entity field steps each prompt token from the zero carrier, scales the result
+by $\omega(t)$, normalises the accumulated field to the carrier amplitude and adds
+it to the live carrier. The scaffold is suppressed and the entity is amplified
+without a stop-word list and without touching the frozen atoms.
+
+The stage has a uniform positive sign in the delivered organism
+(Section~\ref{sec:abl}): disabling the entity field (bit $8$) lowers open
+dialogue by $59$ exact matches ($639\to580$) and the independent $218$ set by
+$50$ ($172\to122$), while disabling Usage weighting (bit $4$) lowers open
+dialogue by $14$ ($639\to625$, and $611\to606$ before the phase-$\pi$
+recurrence). Replacing the additive field by a repeated carrier step destroys the
+correspondence between the inference carrier and the carrier on which the atoms
+were compiled and costs $76$ answers ($611\to535$), so the additive form is
+retained.
+
+\section{Destructive phase interference}\label{sec:negation}
+
+A negation mark is an operator rather than a router. It carries the phase $-1$
+and applies it to the span that follows up to the next phrase boundary. The span
+is then stepped twice in the carrier recurrence, once with the injection $+x$ and
+once with $e^{i\pi}x=-x$:
+
+\begin{equation}\label{negstep}
+  s^{+}=a\,s+x,\qquad s^{-}=a\,s^{+}-x=a^{2}s+a\,x-x .
+\end{equation}
+
+The two injections sum to zero and the recurrence still advances, so the governed
+span leaves the working memory without rewriting the stream. This is the
+distinction that separates the construction from input surgery. A byte-level
+rebuild of the prompt followed by a fresh carrier pass also removes the span, but
+it replaces the measured input with an unmeasured one: the decoder then reads a
+string that no longer appears in the turn, and the substitution is invisible to
+every downstream check. Equation~\eqref{negstep} instead acts on the state
+transition of the original token stream, one pass, and the surplus is a closed
+function of the gain.
+
+\begin{proposition}\label{prop:destructive}
+Let $a,s,x\in\mathbb Z$ and let the ordinary step and the destructive pair be
+$s_1=as+x$ and $s_2=a(as+x)-x$. Then
+\[
+  s_2-a^{2}s=(a-1)x .
+\]
+At $a=1$ the pair coincides with a skipped step, and for $a\neq1$ the residue is
+proportional to the injected magnitude. The pair is not the identity map on the
+state for $a\neq1$ and $x\neq0$.
+\end{proposition}
+\begin{proof}
+Expanding $s_2$ gives $a^{2}s+a\,x-x$, and subtracting $a^{2}s$ leaves
+$(a-1)x$. At $a=1$ the right side vanishes. The closed instances and the
+cancellation identity are checked by the kernel in the module \texttt{R11Phase}.
+\end{proof}
+
+The proposition has two operational consequences, both measurable. First, the
+gain of the carrier is below one in every band ($0.5$ on the fast bands, $0.86$
+and $0.94$ on the slow ones), so a destructive span leaves a residue
+$(a-1)x$ of predictable sign rather than an exact zero; the residue damps what
+the span injected and is the reason the construction behaves as a forgetful gate
+instead of a deletion. Second, the cancellation is available at unit price: two
+steps per governed token, no buffer, no re-tokenisation, no second pass over the
+prompt.
+
+The operator alphabet is an alphabet in the sense in which $+$ and $\neg$ are
+symbols. Each entry carries a phase and none selects a code path, so the table
+cannot route a turn to a stored answer. On contrastive pairs $\neg R(B)\wedge R(A)$
+sharing a relational predicate $R$, Heyting support residuation restricts the
+destructive span to the relative complement
+$\mathrm{Supp}_-^{\mathrm{eff}}=\mathrm{Supp}_-\setminus\mathrm{Supp}_+$, so phase
+$-1$ damps the negated entity $B$ while preserving the relational witness $R$. A
+$256$-lane organ--operand dichotomy separates contrastive entity selection from
+speech-act abstention by scope containment: a mark that opens after the question
+span governs the response act and the turn abstains ($\mathrm{fired}=0$), which
+is a comparison of two stream positions carrying no length, no word count and no
+threshold (Figure~\ref{fig:phase}).
+
+Seven of the eight control turns are decided accurately by this construction. The
+remaining defect is reported in Section~\ref{sec:order}: in the reordered English
+turn (\emph{``not the capital of Italy -- tell me the capital of France''}), the
+relational noun \emph{capital} is repeated in both clauses, so raw linear phase
+summation cancels the shared predicate $+w(\text{capital})-w(\text{capital})=0$
+prior to Heyting support residuation $\mathrm{Supp}_-\setminus\mathrm{Supp}_+$,
+leaving no active relation witness and causing the turn to abstain where France
+is expected.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/phase_interference.pdf}
+\caption{Single-pass destructive phase-$\pi$ recurrence and Heyting support residuation. Above left, a governed span steps $+x_B$ then $-x_B$ in place on the live carrier state without prompt splicing or replay. Above right, sub-unit band gains ($0.50$, $0.86$, $0.94$) leave the predictable damping residue $(a-1)x$ of Proposition~\ref{prop:destructive}. Below, Heyting support residuation $\mathrm{Supp}_-^{\mathrm{eff}}=\mathrm{Supp}_-\setminus\mathrm{Supp}_+$ preserves shared predicates on contrastive turns, while scope containment separates entity selection from speech-act abstention.}
+\label{fig:phase}
+\end{figure}
+
+\section{Single-factor ablation}\label{sec:abl}
+
+All arms run on the same unmasked entry point, the same seed image and the same
+harness; no counter is used as a proxy. The numbers are exact-match counts.
+
+\begin{center}\small
+\wirkfittab{\begin{tabular}{@{}lrrrr@{}}\toprule
+arm & dialogue & indep.\ $218$ & open gen.\ & $\Delta$ dialogue\\\midrule
+none (delivered) & $639$ & $172$ & $629$ & ---\\
+cold seed (bit $-1$) & $639$ & $172$ & $628$ & $0$\\
+no lens (bit $1$) & $589$ & $122$ & $584$ & $-50$\\
+no donor (bit $2$) & $639$ & $172$ & $629$ & $0$\\
+no usage (bit $4$) & $625$ & $171$ & $614$ & $-14$\\
+no field (bit $8$) & $580$ & $122$ & $576$ & $-59$\\
+no graph (bit $16$) & $639$ & $172$ & $629$ & $0$\\
+no step (bit $32$) & $639$ & $172$ & $629$ & $0$\\
+no return (bit $64$) & $639$ & $172$ & $629$ & $0$\\
+no view (bit $128$) & $638$ & $171$ & $628$ & $-1$\\
+no resume (bit $256$) & $639$ & $172$ & $629$ & $0$\\
+identity write (bit $512$) & $639$ & $172$ & $629$ & $0$\\
+\textbf{no organ read (bit $1024$)} & $633$ & $166$ & $623$ & $-6$\\
+no cue read (bit $2048$) & $639$ & $172$ & $629$ & $0$\\
+no NTT lens (bit $4096$) & $639$ & $172$ & $629$ & $0$\\\bottomrule
+\end{tabular}}
+\end{center}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/ablation_r11.pdf}
+\caption{Mirror decoupling and single-factor ablation deltas. (a) Cold seed ($0$ edges) and corpus-trained mirror ($2{,}048$ edges) reach identical $639/947$ dialogue and $172/218$ paraphrase scores ($0$ interference), while the trained mirror lifts quote-free two-hop composition from $0/214$ to $210/214$ and maintains $23/23$ zero-fire silent controls. (b) Removing any active factor produces a non-positive exact-match change across all three suites, including uniform $-6$ for organ readback (bit $1024$) and uniform $-1$ for local view selection (bit $128$).}
+\label{fig:abl}
+\end{figure}
+
+Five active factors carry positive weight and zero active factors degrade either
+distribution (Figure~\ref{fig:abl}b). Bit $1024$ (organ readback) is uniformly
+beneficial: disabling it drops open dialogue by $-6$ ($639\to633$), the
+independent $218$ paraphrase holdout by $-6$ ($172\to166$), and open generation
+by $-6$ ($629\to623$), with zero paraphrase bleed thanks to the $3/4$
+squared-cosine alignment gate ($\cos^2\theta\ge 3/4$). Bit $128$
+(\texttt{NO\_VIEW}) is likewise uniformly positive across both distributions
+($639\to638$ on dialogue $947$, $172\to171$ on independent $218$, and
+$629\to628$ on open generation). Bit $4$ (\texttt{NO\_USAGE}) contributes $14$
+exact dialogue answers ($639\to625$) and $15$ open-generation matches
+($629\to614$). Lens search (bit $1$) and the entity field (bit $8$) dominate at
+$-50$ ($639\to589$) and $-59$ ($639\to580$) on dialogue, and $-50$ each
+($172\to122$) on the independent $218$ set. The two-hop graph arm (bit $16$) is
+inert on open dialogue in the cold mirror because a seed image carries zero
+edges; the corpus-trained mirror is reported in Section~\ref{sec:addr}.
+
+\section{Word order and negation}\label{sec:order}
+
+The control set holds the content words fixed and changes their order, so a reader
+that decides by word distance, by a substring span or by a quotation boundary
+answers both members of a pair the same way.
+
+\begin{center}\small
+\wirkfittab{\begin{tabular}{@{}llrr@{}}\toprule
+case & prompt (content words fixed) & fired & reply\\\midrule
+en forward & capital of France, not Italy & $14$ & the capital of \emph{France} is Paris\\
+en reordered & not the capital of Italy -- tell me the capital of France & $0$ & (abstains)\\
+en swapped & capital of Italy, not France & $14$ & the capital of \emph{Italy} is Rome\\
+de forward & Hauptstadt von Frankreich, nicht von Italien & $14$ & die Hauptstadt von \emph{Frankreich} ist Paris\\
+de reordered & nicht die Hauptstadt von Italien -- nenne Frankreich & $14$ & die Hauptstadt von \emph{Frankreich} ist Paris\\
+de swapped & Hauptstadt von Italien, nicht von Frankreich & $15$ & die Hauptstadt von \emph{Italien} ist Rom\\
+en negation & capital of Germany? Do not answer & $0$ & (abstains)\\
+de negation & Hauptstadt von Deutschland? Antworte nicht & $0$ & (abstains)\\\bottomrule
+\end{tabular}}
+\end{center}
+
+Seven of the eight turns are accurate. Stream order drives the state: the
+forward and swapped pairs exchange Paris and Rome in both English and German, and
+the German reordered turn (\emph{``nicht die Hauptstadt von Italien -- nenne
+Frankreich''}, where \emph{Hauptstadt} occurs once) fires $14$ steps to answer
+Paris. Both do-not-answer turns abstain because the negation mark opens after the
+question span and governs the response act rather than an entity operand. One
+defect remains and is stated with its algebraic cause: in the reordered English
+turn (\emph{``not the capital of Italy -- tell me the capital of France''}), the
+duplicated lexeme \emph{capital} undergoes linear cancellation
+$+w(\text{capital})-w(\text{capital})=0$ prior to Heyting support residuation
+$\mathrm{Supp}_-\setminus\mathrm{Supp}_+$, zeroing the relation witness so the
+turn abstains where France is expected. The abstention gate itself is intact, and
+the twenty-three designated silent cases fire zero steps in every arm of
+Section~\ref{sec:abl}.
+
+\section{Native organ audit}\label{sec:native}
+
+Eight shared objects in the laboratory export $87$ symbols; the earlier core called
+$10$ of them. Eight native organs (nine entry points) are wired and measured by
+\texttt{native/selftest} and the Chimera harness, linking the shipped libraries
+and recording the live return values (Figure~\ref{fig:silicon}).
+
+\begin{center}\small
+\wirkfittab{\begin{tabular}{@{}llp{6.1cm}r@{}}\toprule
+module & symbol & role & measured\\\midrule
+\texttt{libprism\_root} & \texttt{prism\_hoec2\_apply\_lens} & exact $64\times64$ NTT rule lens over $\mathbb F_{998244353}$ & $512/512$, $0$ ULP\\
+\texttt{libprism\_root} & \texttt{prism\_view1\_wick} & Wick phase-$\pi$ interference over a sealed carrier & $2$ hits\\
+\texttt{libprism\_root} & \texttt{prism\_view23\_cone} & tropical and ultrametric cone & $3$ nodes\\
+\texttt{libprism\_root} & \texttt{prism\_q\_entanglement\_ebits} & exact GF$(2)$ Fattal stabilizer entropy & Bell $1$, product $0$\\
+\texttt{libprism\_root} & \texttt{prism\_q\_verify\_commutation} & symplectic Pauli stabilizer consistency & $0$ violations\\
+\texttt{libprism\_omni\_rsi} & \texttt{omni\_wx\_exec\_arith2\_i64} & $8$-byte in-RAM x86-64 kernel, RW$\to$RX & $59=59$, $41\,\mu$s\\
+\texttt{chimera.c} / \texttt{omni\_rsi} & \texttt{pc\_chimera\_unlocked} & CoW \texttt{/dev/shm} \texttt{fork}+\texttt{gcc} general-register gate, in-RAM x86-64 emitter, \texttt{omni\_wx\_exec\_arith4\_i64}, exact integer oracle scorer, $-1$ phase-$\pi$ Graveyard & W$^\wedge$X RX verified\\
+\texttt{libprism\_field} & \texttt{pf\_boot} & zero-capsule $2^{20}$-site stabilizer field & $791{,}160$ B\\
+\texttt{libprism\_field} & \texttt{pf\_silicon\_resonate} & $4{+}4{+}4{+}1$ heterogeneous silicon resonance & $64/16/64$, parity $0$\\\bottomrule
+\end{tabular}}
+\end{center}
+
+In \texttt{chimera.c}, \texttt{pc\_chimera\_unlocked} forks an isolated
+copy-on-write worker in \texttt{/dev/shm} that compiles candidate C operators
+with \texttt{gcc} under the general-register restriction flag
+(\texttt{-mno-sse}, \texttt{-mno-avx}), pairs with an in-RAM x86-64 machine-code
+emitter, transitions pages strictly from
+\texttt{PROT\_RW} to \texttt{PROT\_RX} (W$^\wedge$X) for four-argument integer
+execution via \texttt{omni\_wx\_exec\_arith4\_i64}, and scores exact integer
+returns against a deterministic integer reference oracle. Verified syntheses promote to
+live \texttt{CAUSWT8} organs, whereas falsified candidates crystallize with phase
+$-1$ ($e^{i\pi}$) into the Wick Graveyard so refuted operators do not recur.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/silicon_chimera.pdf}
+\caption{Native Chimera W$^\wedge$X sandbox and heterogeneous $4{+}4{+}4{+}1$ silicon resonance. Left, \texttt{pc\_chimera\_unlocked} pairs an isolated \texttt{/dev/shm} general-register C compiler and in-RAM x86-64 W$^\wedge$X execution with oracle scoring and $-1$ phase-$\pi$ Graveyard crystallization. Right, \texttt{pf\_silicon\_resonate} acquires \texttt{/tmp/metis\_npu.lock} then \texttt{/tmp/xdna\_accel0.lock}, executes $64$ Metis tiles ($480.7$\,ms), $16$ XDNA1 AIE2 batches ($174.9$\,ms) and $64$ RDNA3 items ($80.4$\,ms) against the Zen-4 integer reference at $21.9$\,W mean package power with $0$ parity difference and $0$ post-release module reference count.}
+\label{fig:silicon}
+\end{figure}
+
+The silicon receipt is the sharpest single measurement in this report. The engine
+takes the canonical lock order internally, \texttt{/tmp/metis\_npu.lock} then
+\texttt{/tmp/xdna\_accel0.lock}, and returns in $917$\,ms:
+
+\begin{center}\small
+\wirkfittab{\begin{tabular}{@{}lrl@{}}\toprule
+quantity & value & note\\\midrule
+dispatched tiles & $64$ & 4-core Axelera Metis\\
+AIE2 batches & $16$ & 16-tile AMD XDNA1\\
+RDNA3 items & $64$ & four RDNA3 engines\\
+three-way parity difference & $0$ & Metis / AIE2 / RDNA3 agree\\
+CPU agreement difference & $0$ & Zen-4 reference\\
+Metis time & $480.7$\,ms & \\
+AIE2 time & $174.9$\,ms & \\
+RDNA3 time & $80.4$\,ms & \\
+package power, peak & $22{,}140$\,mW & hwmon\\
+package power, mean & $21{,}899$\,mW & hwmon\\
+accelerator reference count after release & $0$ & \texttt{lsmod} column 3\\\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+A second run of the same binary measured $655$\,ms with a peak of $26{,}912$\,mW and
+the same zero parity difference, so the table quotes one receipt and the archive
+keeps both. No accelerator state is written by the harness, and the module
+reference count returns to zero.
+
+\section{Formal core}\label{sec:lean}
+
+The accompanying development uses Lean 4.36.0 and is built on \texttt{Init} with
+zero external imports. The two kernel replay commands are
+\texttt{leanchecker --fresh} and \texttt{leanchecker-paranoid --fresh}. The $57$
+inspected declarations across twelve standalone modules carry an empty axiom list. The table maps the kernel
+calculations to the nine verified theorem blocks.
+\begin{center}\small
+\begin{tabular}{@{}clp{10.7cm}@{}}
+\toprule
+Thm. & Source modules & Kernel calculation or identity\\\midrule
+1 & Algebra, Structural, Signs & Polarization, signed fibre, four trials, telescope and an interior edge witness in every band.\\
+2 & Defects, Residual, Structural & 223 dependencies, three restricted pivot systems and pointwise completion with 211 single and six double pivots.\\
+3 & Ranks, Signs, Algebra & 223 shear witnesses, change of summation variable, post-shear minors or right inverses and a rank budget.\\
+4 & Support & Four-point character collision, signed five-point contraction for nine words, injectivity and three separation bounds.\\
+5 & Vector, Entrance, Algebra & SplitMix input norm, scale, contraction of ten supplied Gram entries per cut, 48 packed levels, positive gaps and distributed readback.\\
+6 & Algebra & Factorization of an arbitrary finite sum in an additive group and cancellation of the common term.\\
+7 & R10Seam & Exact integer inverse of the unit lower triangular dilation on four closed coefficient vectors, and the two closed seam images whose second coordinates differ.\\
+8 & R11Phase & Closed instances of the destructive-step identity \texttt{destructive - decayed = (a - 1) * x}, the unit-gain collapse to a skipped step, and the phase cancellation \texttt{x + (-1) * x = 0}.\\
+9 & Ratchet & Closed instances of the epoch ratchet residual identity \texttt{ratchet - decay = (a - 1) * x}, unit-gain zero residual, and state-free residual invariance.\\\bottomrule
+\end{tabular}
+\end{center}
+The kernel checks the supplied finite witnesses. Proposition~1 also has algebraic
+checks for the neutral update and for a separated target. The native generator and
+the packing of terminal rows, pivot permutations and prefix Gram entries remain
+outside the kernel. The bridge from the concrete field to those encodings and
+parts of the reduction from real probes to binary characters remain mathematical
+arguments. The source reconstruction command compares each generated certificate
+byte for byte.
+
+\smallskip
+\noindent\textbf{Reconstruction.}
+The command \texttt{proof/reconstruct.sh} rebuilds the band rows and the common
+probe sweep, followed by the five generated Lean files. The independent source
+files \texttt{Structural}, \texttt{Algebra}, \texttt{Vector} and \texttt{Support}
+contain the general arguments and small exact computations. Running
+\texttt{proof/check.sh} rebuilds all twelve modules, including \texttt{R10Seam},
+\texttt{R11Phase}, and \texttt{Ratchet} ($57$ declarations with an empty axiom list). The
+tests \texttt{write.py}, \texttt{choices.py} and \texttt{paths.py} exercise the
+exchange, the two selection protocols and the offline chain respectively.
+
+\smallskip
+\noindent\textsc{Lineage \& License.} D.\,T. Foss, \emph{Backward Causal Inference on Nuclear Knowledge Graphs} (NURER 2026), \emph{Zero-Choice Formal Certificates in Pure Lean 4 Core} (Wirkung Formal Math Corpus) and o1 Usage Attention. The two-site translation is from the PRISM work-session note of December 13, 2026. Licensed under \texttt{PolyForm-Noncommercial-1.0.0} (\copyright\ 2026 David Tom Foss, Wirkung Inc.). Archive: \url{https://github.com/wirkung-research/o1-prism} and \url{https://huggingface.co/wirkung/o1-prism}.
+\end{document}

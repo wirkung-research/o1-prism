@@ -1,0 +1,165 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\hd{10.92}{Non-commuting seam genus $\mathfrak G_8$}
+\node[anchor=east,smaller] at (22.52,10.92){$V\cong\mathbb Z^{256}$ \enspace$\cdot$\enspace $\Sigma_\kappa=A_a^{-1}S_a^{-1}\Phi_\kappa FS_aA_a$ \enspace$\cdot$\enspace $136/256$ lanes gated};
+\node[anchor=west,smaller] at (0,10.30){$[F,S_a]\neq 0$ \qquad $\|SFv-FSv\|_1/\|SFv\|_1=1.5625$ \quad ($\mathtt{comm\_q12}=6400$)};
+\node[anchor=east,smaller] at (22.52,10.30){$\Sigma_0^{-1}=A_a^{-1}S_a^{-1}(F/256)S_aA_a$ \quad exact over $\mathbb Z$ up to $2^{-8}$};
+
+% Upper panel: Live 256-lane seam chain and orthogonal nulling admission
+\node[anchor=west,note] at (0,9.56){routed organs};
+\foreach \i/\h in {0/.28,1/.44,2/.19,3/.38,4/.31}{
+  \draw[fill=bluep!16,bluep,line width=.45pt] ({.16+\i*.33},{8.52-\h}) rectangle ++(.20,{2*\h});
+}
+\node[smaller] at (0.98,7.72){$u$-bits, trits};
+\draw[main,arr] (1.92,8.52)--(2.74,8.52);
+\draw[rust,line width=.75pt] (2.25,8.26)--(2.41,8.78);
+\node[rust,micro] at (2.33,9.06){bit $1024$};
+\node[smaller] at (3.44,8.78){$H\in\mathbb Z^{256}$};
+\node[micro,muted] at (3.44,8.24){peak $3072$};
+
+% Carrier backbone through the five seam factors
+\draw[gray!82,line width=1.45pt] (4.24,8.52)--(16.05,8.52);
+\draw[arr] (4.24,8.52)--(4.80,8.52);
+
+% Five seam stages: A_a, S_a, Phi_kappa F, S_a^{-1}, A_a^{-1}
+\foreach \x/\sym/\sub in {5.20/A_a/{unit lower $\triangle$},7.30/S_a/{odd shift},12.26/S_a^{-1}/{inverse shift},14.38/A_a^{-1}/{back-subst.\ $\mathbb Z$}}{
+  \draw[main,fill=bluep!6] (\x-.35,7.96)--(\x+.35,8.20)--(\x+.35,9.08)--(\x-.35,8.84)--cycle;
+  \node[bluep] at (\x,8.52){$\sym$};
+  \node[micro,muted] at (\x,7.58){\sub};
+}
+\foreach \xa/\xb in {5.58/6.90,7.68/8.82,10.80/11.86,12.64/13.98}{
+  \draw[main,arr] (\xa,8.52)--(\xb,8.52);
+}
+
+% Central Walsh reflection butterfly + Kerr cubic self-phase lens
+\foreach \t in {0,...,5}{
+  \pgfmathsetmacro{\ya}{8.04+\t*.19}
+  \pgfmathsetmacro{\yb}{8.99-\t*.19}
+  \draw[bluep!65,line width=.44pt] (8.94,\ya)--(9.94,\yb);
+  \fill[bluep] (8.94,\ya) circle(.028);
+}
+\draw[pulse,fill=rust!8] (10.36,9.18)..controls+(0.33,-.44)and+(0.33,.44)..(10.36,7.86)..controls+(-.33,.44)and+(-.33,-.44)..cycle;
+\node[bluep,smaller] at (9.44,9.32){$F$};
+\node[rust,smaller] at (10.36,8.52){$\Phi_\kappa$};
+\node[micro,muted] at (9.80,7.58){$F^2=256I$,\enspace $\kappa k_j^3 2^{-48}$};
+\draw[brace,bluep] (7.00,9.52)--(10.72,9.52);
+\node[bluep,micro] at (8.86,9.84){non-commuting core \enspace $[F,S_a]\neq 0$};
+
+% Orthogonal nulling gate and 4 HOEC carrier bands
+\draw[main,arr] (14.76,8.52)--(16.08,8.52);
+\draw[black!80,fill=black!4] (16.12,7.92) rectangle (19.34,9.12);
+\node[smaller] at (17.73,8.78){orthogonal nulling};
+\node[micro,bluep] at (17.73,8.40){$H-\sum 2^{-12}\langle H,W_i\rangle W_i$};
+\node[micro,rust] at (17.73,8.08){$136/256$ lanes nulled};
+\node[micro,muted] at (17.98,7.58){$|H_j|\le \|H\|_1/256 \mapsto 0$};
+
+\foreach \b/\yy in {0/9.27,1/8.77,2/8.27,3/7.77}{
+  \draw[main,arr] (19.36,8.52)--(20.14,\yy);
+  \node[anchor=west,smaller] at (20.24,\yy){$\Sigma_\kappa^{\b}H$ \enspace\textcolor{muted}{\footnotesize band $\b$}};
+}
+\node[micro,bluep] at (21.22,7.28){$4$ distinct resonance images};
+
+% Optical NTT pre-admission tap on first 64 lanes
+\draw[aux,arr,rounded corners=3pt] (4.46,8.52)--(4.46,7.02)--(16.36,7.02)--(16.36,7.90);
+\fill[bluep] (4.46,8.52) circle(1.4pt);
+\node[bluep,fill=white,inner xsep=5pt,micro] at (10.42,7.02){lanes $0..63$ lifted through $\mathbb F_{998244353}$ rule lens ($512/512$ rounds, $0$ ULP, parity $0$)};
+
+\draw[gray!45] (0,6.54)--(22.52,6.54);
+
+% Lower left panel: Three Obstructed Standard Classes (Proposition 3)
+\node[anchor=west,note,rust] at (0,6.06){Obstructed standard classes \quad (Proposition~3)};
+\node[anchor=east,micro,muted] at (10.68,6.06){algebraic degeneration};
+
+% Obstruction (i): Diagonal XOR collapse
+\node[anchor=west,smaller] at (0,5.46){\textbf{(i)} XOR shift $S_m v(j)=v(j\oplus m)$};
+\node[anchor=west,micro] at (.36,5.04){$FS_m=D_mF \implies S_m^{-1}FS_m=FD_m$};
+\node[anchor=west,micro,muted] at (.36,4.68){diagonal sign mask ($0$ inter-lane mixing)};
+\foreach \r in {0,1,2,3}{
+  \foreach \c in {0,1,2,3}{
+    \ifnum\r=\c
+      \fill[rust!75] ({7.88+\c*.24},{5.42-\r*.24}) rectangle ++(.20,.20);
+    \else
+      \fill[black!7] ({7.88+\c*.24},{5.42-\r*.24}) rectangle ++(.20,.20);
+    \fi
+  }
+}
+\node[micro,rust] at (8.36,4.44){$D_m$ diag};
+% 8-point probe contrast SFv vs FSv
+\draw[black!35] (9.22,5.02)--(10.66,5.02);
+\foreach \k/\va/\vb in {0/-.08/.34,1/-.14/.08,2/0/0,3/-.24/-.12,4/0/-.12,5/0/-.12,6/0/-.12,7/.36/.12}{
+  \pgfmathsetmacro{\xk}{9.28+\k*.185}
+  \draw[bluep,line width=.9pt] (\xk,5.02)--(\xk,{5.02+\va});
+  \draw[rust,line width=.9pt] ({\xk+.055},5.02)--({\xk+.055},{5.02+\vb});
+}
+\node[micro,muted] at (9.94,4.44){\textcolor{bluep}{$SFv$} vs \textcolor{rust}{$FSv$}};
+
+% Obstruction (ii): Convex interpolation cap
+\node[anchor=west,smaller] at (0,3.82){\textbf{(ii)} Convex blend $H\gets(1-\lambda)H+\lambda R$};
+\node[anchor=west,micro] at (.36,3.40){$R=\mu H \implies L_2\text{ norm returns }H$;};
+\node[anchor=west,micro,muted] at (.36,3.04){new direction capped at $\lambda/(1-\lambda)$};
+\draw[black!45,arr] (7.88,2.94)--(9.36,2.94);
+\draw[black!45,arr] (7.88,2.94)--(7.88,3.80);
+\node[micro,muted] at (9.58,2.94){$H_\perp$};
+\node[micro,muted] at (7.88,3.96){$R$};
+\draw[rust,densely dashed] (7.88,2.94)--(9.26,3.50);
+\draw[pulse,arr] (7.88,2.94)--(8.98,3.30);
+\node[micro,rust,anchor=west] at (9.32,3.46){cap $\tfrac{\lambda}{1-\lambda}$};
+\draw[main,arr] (7.88,2.94)--(7.88,3.68);
+\node[micro,bluep,anchor=west] at (7.98,3.66){$W_1^\perp$};
+
+% Obstruction (iii): Uniform-pool washout
+\node[anchor=west,smaller] at (0,2.28){\textbf{(iii)} Uniform $n$-lane pool $\bar v=\frac{1}{n}\sum_{j=1}^n v_j$};
+\node[anchor=west,micro] at (.36,1.86){entity lane decays as $n^{-1}$ under scaffold;};
+\node[anchor=west,micro,muted] at (.36,1.50){replaced by contrast prior $\omega(t)\in[64,4096]$};
+\draw[black!45] (7.88,1.50)--(10.56,1.50);
+\draw[pulse,line width=.75pt] plot[smooth] coordinates {(7.96,2.34) (8.32,1.88) (8.82,1.69) (9.52,1.59) (10.46,1.54)};
+\node[micro,rust] at (8.78,2.14){$n^{-1}$};
+\draw[bluep,line width=1.2pt] (9.98,1.50)--(9.98,2.32);
+\fill[bluep] (9.98,2.32) circle(1.6pt);
+\node[micro,bluep,anchor=east] at (9.90,2.24){$\omega(t)$};
+
+\node[anchor=west,micro,muted] at (0,0.88){Linear round-trip residual: $7\,730$ Q$12$ on $4.0\times 10^5$ mass;\enspace Kerr energy: $2.0\times 10^5$.};
+\node[anchor=west,micro,muted] at (0,0.40){Odd shift, orthogonal nulling and contrast weights avoid all three degeneracies.};
+
+% Vertical divider
+\draw[gray!38] (11.12,0.32)--(11.12,6.22);
+
+% Lower right panel: Three Interconvertible Constructive Species in G_8 (Proposition 5)
+\node[anchor=west,note] at (11.54,6.06){Constructive species in $\mathfrak G_8$ \quad (Proposition~4)};
+\node[anchor=east,micro,bluep] at (22.52,6.06){faithful $2^8$-modules};
+
+% Species (a) top center of right panel
+\draw[main,fill=bluep!6] (13.20,4.52) rectangle (20.90,5.56);
+\node[smaller,bluep] at (17.05,5.24){\textbf{(a) Carrier seam} \enspace $V=\mathbb Z_{256}$};
+\node[micro] at (17.05,4.82){odd shift $S_a$ ($\mathrm{ord}=256$) \enspace$\cdot$\enspace Walsh $F$ \enspace$\cdot$\enspace ratio $1.5625$};
+
+% Species (b) bottom left of right panel
+\draw[main,fill=bluep!6] (11.54,1.36) rectangle (16.60,2.62);
+\node[smaller,bluep] at (14.07,2.26){\textbf{(b) Optical rule lens}};
+\node[micro] at (14.07,1.88){$V=\mathbb F_{998244353}^{64}$ \enspace$\cdot$\enspace 2D-NTT $F$};
+\node[micro,muted] at (14.07,1.54){freq.\ shift $S$ \enspace ($512/512$, $0$ ULP)};
+
+% Species (c) bottom right of right panel
+\draw[main,fill=bluep!6] (17.46,1.36) rectangle (22.52,2.62);
+\node[smaller,bluep] at (19.99,2.26){\textbf{(c) Stabilizer field}};
+\node[micro] at (19.99,1.88){$V=\mathbb F_2^{2\cdot 512}$ \enspace$\cdot$\enspace Clifford $\langle H,S,\mathrm{CX}\rangle$};
+\node[micro,muted] at (19.99,1.54){Pauli shift $S$ \enspace ($0$ violations)};
+
+% Bidirectional unitriangular basis morphisms
+\draw[pulse,<->, >=Stealth, line width=.72pt] (15.42,4.48)--(14.22,2.68);
+\node[rust,micro,anchor=east] at (14.60,3.64){$U_{ab}\in\mathrm{UT}(2^8)$};
+
+\draw[pulse,<->, >=Stealth, line width=.72pt] (18.68,4.48)--(19.88,2.68);
+\node[rust,micro,anchor=west] at (19.48,3.64){$U_{ac}\in\mathrm{UT}(2^8)$};
+
+\draw[pulse,<->, >=Stealth, line width=.72pt] (16.64,1.99)--(17.42,1.99);
+\node[rust,micro,above] at (17.03,2.06){$U_{bc}$};
+
+\node[micro] at (17.05,3.34){$[S,F]\neq 0$};
+\node[micro,muted] at (17.05,2.98){$\Sigma\in\mathrm{GL}_{256}(\mathbb Z)$};
+
+\node[anchor=west,micro,muted] at (11.54,0.88){Triangular factor $A$ absorbs unitriangular basis changes across (a), (b), (c).};
+\node[anchor=west,micro,bluep] at (11.54,0.40){All three species execute concurrently inside the acceptance binary.};
+\end{tikzpicture}
+\end{document}

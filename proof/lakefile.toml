@@ -1,0 +1,52 @@
+name = "o1_prism_proof"
+version = "0.1.0"
+defaultTargets = [
+  "Algebra",
+  "Structural",
+  "Support",
+  "Defects",
+  "Residual",
+  "Signs",
+  "Ranks",
+  "Entrance",
+  "Vector",
+  "R10Seam",
+  "R11Phase",
+  "Ratchet"
+]
+
+[[lean_lib]]
+name = "Algebra"
+
+[[lean_lib]]
+name = "Structural"
+
+[[lean_lib]]
+name = "Support"
+
+[[lean_lib]]
+name = "Defects"
+
+[[lean_lib]]
+name = "Residual"
+
+[[lean_lib]]
+name = "Signs"
+
+[[lean_lib]]
+name = "Ranks"
+
+[[lean_lib]]
+name = "Entrance"
+
+[[lean_lib]]
+name = "Vector"
+
+[[lean_lib]]
+name = "R10Seam"
+
+[[lean_lib]]
+name = "R11Phase"
+
+[[lean_lib]]
+name = "Ratchet"

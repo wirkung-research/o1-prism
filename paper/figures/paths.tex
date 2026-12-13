@@ -1,0 +1,62 @@
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\hd{10.84}{A continuation after restart}
+\node[anchor=east] at (22.52,10.84){$473\,842$ vertices\qquad $353\,224$ directed edges};
+\node[anchor=west,note] at (.03,10.16){ROOT01\qquad two observations};
+\node[anchor=east,note] at (22.52,10.16){PRSM01\qquad code edge};
+\foreach \x/\lab in {1.6/{quantum graph},6.6/graph,11.38/{one triangle},16.45/{\texttt{triangle.c}},21.04/{\texttt{json.c}}}{
+ \fill[bluep] (\x,8.94) circle(1.9pt);
+ \node at (\x,9.43){\lab};
+}
+\foreach \a/\b/\lab/\id in {1.6/6.6/{comprises}/246217,6.6/11.38/contains/168592,16.45/21.04/calls/12347}{
+ \draw[main,arr](\a+.1,8.94)--(\b-.12,8.94);
+ \node[fill=white,inner xsep=4pt,smaller] at ({(\a+\b)/2},8.94){\lab};
+ \node[bluep,smaller] at ({(\a+\b)/2},8.48){$\#\id$};
+}
+\draw[aux](11.48,8.94)--(16.36,8.94);
+\node[fill=white,inner xsep=3pt,smaller] at (13.94,8.94){\textit{triangle}};
+\node[smaller,muted] at (13.94,8.48){shared lexeme};
+\draw[brace,bluep] (11.4,8.11)--(1.58,8.11);
+\draw[brace,bluep] (21.05,8.11)--(16.43,8.11);
+\node at (6.48,7.63){same middle vertex\qquad $\operatorname{dst}(e)=\operatorname{src}(f)$};
+\node at (18.74,7.63){resolved code relation};
+\node[anchor=west,smaller] at (.05,6.83){$12$ readers\quad $384$ B tiles};
+\node[anchor=west,smaller] at (.05,6.27){$15\,126\,676$ token visits};
+\draw[main,arr](4.42,6.56)--(5.35,6.56);
+\foreach \x/\h in {5.61/.41,5.92/.37,6.23/.43,6.54/.23,6.85/.33,7.16/.27,7.47/.33}{
+ \draw[fill=bluep!15,bluep] (\x,6.56-\h) rectangle ++(.22,2*\h);
+}
+\node[smaller] at (9.16,6.83){$2\,048$ joins};
+\node[smaller] at (9.16,6.27){$32$ organ pairs};
+\draw[pulse](11.19,7.01)--(11.19,5.91);
+\draw[pulse](11.33,7.01)--(11.33,5.91);
+\node[rust,micro] at (11.26,5.63){restart};
+\draw[main,arr](11.87,6.56)--(13,6.56);
+\node[smaller] at (15.25,6.83){two separate reads};
+\node[smaller] at (15.25,6.27){one new chimera};
+\draw[main,arr](17.47,6.56)--(18.45,6.56);
+\node[smaller] at (20.62,6.83){$70/70$ eligible paths};
+\node[smaller] at (20.62,6.27){three evidence IDs};
+\draw[gray!45](0,5.24)--(22.52,5.24);
+\node[anchor=west,note] at (0,4.78){Which source wins?};
+\fill[bluep] (5.11,4.68) rectangle ++(.35,.15);
+\node[anchor=west,smaller] at (5.62,4.77){same state, write withheld};
+\fill[rust] (11.7,4.68) rectangle ++(.35,.15);
+\node[anchor=west,smaller] at (12.22,4.77){successive writes enabled};
+\node[anchor=east,smaller] at (22.52,4.77){changed / $91$};
+\foreach \y/\lab in {3.47/{neutral filter},2.85/{Usage disabled},2.23/{return disabled},1.61/{identity frame},.99/{field disabled}}{
+ \node[anchor=west,smaller] at (.01,\y){\lab};
+ \fill[black!5] (4.52,\y-.187) rectangle ++(14.989,.344);
+}
+\input{decisions}
+\foreach \x in {1,16,31,46,61,76,91}{
+ \pgfmathsetmacro{\xx}{4.59+.165*(\x-1)}
+ \draw[muted](\xx,.69)--++(0,-.08);
+ \node[below,micro] at (\xx,.57){$\x$};
+}
+\node[micro] at (11.98,.02){source term in lexical order};
+\node[bluep,micro] at (20.52,4.07){fixed};
+\node[rust,micro] at (21.88,4.07){live};
+\end{tikzpicture}
+\end{document}

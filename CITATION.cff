@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or formal core, please cite it using the metadata below."
+title: "o1-prism: Interior Control, Non-Commuting Seam Algebra, Destructive Phase Interference, and Pure Lean 4 Formal Core"
+authors:
+  - family-names: "Foss"
+    given-names: "David Tom"
+    affiliation: "Wirkung Inc."
+    email: "david@wirku.ng"
+repository-code: "https://github.com/wirkung-research/o1-prism"
+url: "https://wirku.ng"
+license: "PolyForm-Noncommercial-1.0.0"
+date-released: "2026-12-14"
+keywords:
+  - binary-quadratic-forms
+  - graph-states
+  - clifford-transfer
+  - non-commuting-seam
+  - destructive-phase-interference
+  - zero-float
+  - lean4
