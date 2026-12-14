@@ -1,0 +1,46 @@
+{
+  "title": "o1-prism (v1.0.0 Clean-Room Archive): 15,625-Band Holographic Stabilizer Substrate, 2D-NTT HOEC2, Rational Mobius Usage-Attention, and Pure Lean 4.36.0 Phase-Seam Proof",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-14",
+  "access_right": "open",
+  "license": "polyform-noncommercial-1.0.0",
+  "creators": [
+    {
+      "name": "Foss, David Tom",
+      "affiliation": "Wirkung Inc.",
+      "orcid": "0009-0004-0289-7154"
+    }
+  ],
+  "description": "Standalone zero-float C11 runtime, binary multi-organ fixtures, and 12-module Pure Lean 4.36.0 Init-core proof for o1 PRISM. Implements a 15,625-band holographic stabilizer field (22,800 seam fixes), exact 64x64 prime-field 2D-NTT HOEC2 lenses (512/512 zero-ULP round trips), Q24 Rational Mobius Usage-Attention, OP30 Copy-on-Write shadow/live transactions, QVECLEG1 organ composition (2,088 atoms, zero diff), and signed Phase-pi interference eliminating flagged poison logits from raw peak 14,720 to 0 under HW_FP=0 and BLAS=0 binary audits. Companion monograph preprint DOI: https://doi.org/10.5281/zenodo.25182390. GitHub: https://github.com/wirkung-research/o1-prism | Hugging Face: https://huggingface.co/wirkung/o1-prism. License: PolyForm Noncommercial License 1.0.0 (polyform-noncommercial-1.0.0). Commercial licensing: david@wirku.ng.",
+  "keywords": [
+    "o1 PRISM",
+    "holographic phase field",
+    "non-commuting seam algebra",
+    "zero-float C11",
+    "HOEC2 2D-NTT",
+    "Rational Mobius Usage-Attention",
+    "Lean 4.36.0",
+    "Wirkung Inc."
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25182390",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/wirkung-research/o1-prism/tree/v1.0.0",
+      "relation": "isIdenticalTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://huggingface.co/wirkung/o1-prism",
+      "relation": "isIdenticalTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}

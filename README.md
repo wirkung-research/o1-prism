@@ -10,7 +10,9 @@ license_link: LICENSE
 **Affiliation:** Wirkung Inc. (`wirku.ng`)  
 **Contact / Commercial Licensing:** `david@wirku.ng`  
 **License:** `PolyForm-Noncommercial-1.0.0` (see [`LICENSE`](LICENSE))  
-**Monograph:** [`paper/o1-prism.pdf`](paper/o1-prism.pdf) (17 pages, 11 standalone TikZ vector figures)
+**Monograph:** [`paper/o1-prism.pdf`](paper/o1-prism.pdf) (17 pages, 11 standalone TikZ vector figures)  
+**Zenodo Preprint DOI (CERN):** [`10.5281/zenodo.25182390`](https://doi.org/10.5281/zenodo.25182390)  
+**Zenodo Archive DOI (CERN):** [`10.5281/zenodo.25182396`](https://doi.org/10.5281/zenodo.25182396)
 
 `o1-prism` provides the standalone Zero-FP (`HW_FP === 0`, `BLAS === 0`) C11 core and `12`-module Pure Lean 4.36.0 `Init` proof suite for interior Clifford phase control across a $10^6$-site quadratic graph field, exact integer non-commuting seam transport $\Sigma_\kappa = A^{-1} S^{-1} \Phi_\kappa F S A$ over $\mathbb{Z}^{256}$, single-pass Phase-$\pi$ destructive interference with Heyting support residuation, and $-1$ Wick Graveyard anti-organ cancellation.
 
